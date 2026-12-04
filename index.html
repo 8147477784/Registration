@@ -162,10 +162,18 @@
   }
   function logout(){ show('loginBox'); }
 </script>
-<div style="background:#e8ffe8; padding:15px; border-radius:15px; text-align:center; margin-top:15px;">
+<button onclick="showJoke()" style="width:100%; background:#25D366; color:white; padding:12px; border:none; border-radius:10px; font-size:16px; margin-top:10px;">✅ Maine Payment Kar Diya</button>
+
+<div id="jokeBox" style="display:none; background:#e8ffe8; padding:15px; border-radius:15px; text-align:center; margin-top:15px;">
   <h3>🎉 Payment Ho Gaya! ✅</h3>
   <p>Ab tumhare paise humare paas, aur tumhara dil humare paas! ❤️<br>
   Chinta mat karo, paise safe hai, bas wapas nahi milenge! 😜</p>
 </div>
+
+<script>
+function showJoke(){
+  document.getElementById('jokeBox').style.display = 'block';
+}
+</script>
 </body>
 </html>
