@@ -90,10 +90,17 @@
   <div class="link"><span onclick="logout()">Logout</span></div>
 </div>
 
-<!-- 5. SUCCESS -->
+<!-- 5. SUCCESS - YAHAN CHUTKULA LAGAYA HAI -->
 <div class="box" id="successBox">
   <h2>✅ Payment Done!</h2>
   <p>Thank You! Tumhara admission ho gaya.</p>
+  
+  <div style="background:#e8ffe8; padding:15px; border-radius:15px; text-align:center; margin-top:10px; margin-bottom:12px;">
+    <h3>🎉 Payment Ho Gaya! ✅</h3>
+    <p style="color:#333; font-size:15px;">Ab tumhare paise humare paas, aur tumhara dil humare paas! ❤️<br>
+    Chinta mat karo, paise safe hai, bas wapas nahi milenge! 😜</p>
+  </div>
+
   <p>Admission ke liye WhatsApp pe screenshot bhej dena.</p>
   <button onclick="logout()">Logout</button>
 </div>
@@ -162,18 +169,6 @@
   }
   function logout(){ show('loginBox'); }
 </script>
-<button onclick="showJoke()" style="width:100%; background:#25D366; color:white; padding:12px; border:none; border-radius:10px; font-size:16px; margin-top:10px;">✅ Maine Payment Kar Diya</button>
 
-<div id="jokeBox" style="display:none; background:#e8ffe8; padding:15px; border-radius:15px; text-align:center; margin-top:15px;">
-  <h3>🎉 Payment Ho Gaya! ✅</h3>
-  <p>Ab tumhare paise humare paas, aur tumhara dil humare paas! ❤️<br>
-  Chinta mat karo, paise safe hai, bas wapas nahi milenge! 😜</p>
-</div>
-
-<script>
-function showJoke(){
-  document.getElementById('jokeBox').style.display = 'block';
-}
-</script>
 </body>
 </html>
