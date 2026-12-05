@@ -126,14 +126,41 @@
   }
 
   function login(){
-    let user=document.getElementById('loginUser').value;
-    let pass=document.getElementById('loginPass').value;
-    if(user==localStorage.getItem("user") && pass==localStorage.getItem("pass")){
-      document.getElementById('welcomeName').innerText=localStorage.getItem("name");
-      document.getElementById('payName').value=localStorage.getItem("name");
-      document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
-      show('courseBox');
-    } else { alert("Galat Username ya Password!"); }
+  let user=document.getElementById('loginUser').value.trim();
+  let pass=document.getElementById('loginPass').value.trim();
+  if(user==""||pass==""){alert("Username Password dalo!");return;}
+
+  if(user==localStorage.getItem("user") && pass==localStorage.getItem("pass")){
+    openCoursePage();
+    return;
+  }
+
+  let old = document.getElementById('loginScript');
+  if(old) old.remove();
+  let s = document.createElement('script');
+  s.id = 'loginScript';
+  s.src = SHEET_URL + "?action=login&user=" + encodeURIComponent(user) + "&pass=" + encodeURIComponent(pass) + "&callback=gotLogin";
+  document.body.appendChild(s);
+}
+
+function gotLogin(data){
+  if(data.result=="success"){
+    localStorage.setItem("user", data.user);
+    localStorage.setItem("pass", document.getElementById('loginPass').value.trim());
+    localStorage.setItem("name", data.name);
+    localStorage.setItem("mobile", data.mobile);
+    openCoursePage();
+  } else {
+    alert("Galat Username ya Password! Pehle Register karo.");
+  }
+}
+
+function openCoursePage(){
+  document.getElementById('welcomeName').innerText=localStorage.getItem("name");
+  document.getElementById('payName').value=localStorage.getItem("name");
+  document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
+  show('courseBox');
+}
   }
   function selectCourse(el, name){
     document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected'));
