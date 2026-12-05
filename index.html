@@ -73,6 +73,14 @@
   <div class="link"><span onclick="logout()">Logout</span></div>
 </div>
 
+<div class="box" id="pendingBox">
+  <h2>⏳ Payment Check Ho Raha Hai...</h2>
+  <p>UTR: <b id="pendingUtrShow"></b><br>Amount: <b id="pendingAmtShow"></b></p>
+  <p style="color:red; font-size:14px;">Kripya wait karo. Sir ne GPay me check karke approve kiya tabhi admission hoga.<br>Nakli UTR dalne par account block ho jayega.</p>
+  <button onclick="checkStatus()">STATUS CHECK KARO</button>
+  <button onclick="logout()">Logout</button>
+</div>
+
 <div class="box" id="successBox">
   <h2>✅ Payment Done!</h2>
   <p>Thank You! Tumhara admission ho gaya.</p>
@@ -89,8 +97,6 @@
   let orderId = "KA" + Date.now().toString().slice(-6);
   let uniquePaisa = Math.floor(Math.random()*90)+10;
   let finalAmount = "5." + uniquePaisa;
-
-  // YAHAN NAYA DEPLOY WALA LINK DALNA HAI
   let SHEET_URL = "https://script.google.com/macros/s/AKfycbxw6r6qBJ0GBqj-puWzO_h9zUbzqd6-vOQb3JwSLfGlZOtlxIdMIJqym1AX9EVpnkOp/exec";
 
   function show(id){
@@ -105,16 +111,13 @@
     let pass=document.getElementById('regPass').value.trim();
     if(name==""||user==""||pass==""){alert("Sab bhariye!");return;}
     if(mobile.length!=10 || isNaN(mobile)){alert("Sahi 10 digit Mobile dalo!");return;}
-
     let used = JSON.parse(localStorage.getItem("usedMobiles") || "[]");
     if(used.includes(mobile)){ alert("Ye Mobile pehle se Register hai! Ek number se ek hi baar."); return; }
-
     try{
-      let res = await fetch(SHEET_URL, {method:"POST", body: JSON.stringify({type:"register", name:name, mobile:mobile, user:user, password:pass})});
+      let res = await fetch(SHEET_URL, {method:"POST", headers:{"Content-Type":"text/plain"}, body: JSON.stringify({type:"register", name:name, mobile:mobile, user:user, password:pass})});
       let data = await res.json();
       if(data.result=="mobile_used"){ alert("Ye Mobile Number pehle se Register hai! Dusra number use karo."); return; }
-    }catch(e){}
-
+    }catch(e){ alert("Network Error! Fir se try karo."); return; }
     used.push(mobile); localStorage.setItem("usedMobiles", JSON.stringify(used));
     localStorage.setItem("user",user); localStorage.setItem("pass",pass); localStorage.setItem("name",name); localStorage.setItem("mobile",mobile);
     alert("Registration Ho Gaya! Ab Login Karo"); show('loginBox');
@@ -150,13 +153,25 @@
     let usedUtrs = JSON.parse(localStorage.getItem("usedUtrs") || "[]");
     if(usedUtrs.includes(utr)){ alert("Ye UTR pehle se use ho chuka hai! Purana UTR mat dalo."); return; }
     try{
-      let res = await fetch(SHEET_URL, {method:"POST", body: JSON.stringify({type:"payment", name:localStorage.getItem("name"), mobile:localStorage.getItem("mobile"), user:localStorage.getItem("user"), password:localStorage.getItem("pass"), course:selectedCourse, amount:finalAmount, utr:utr})});
+      let res = await fetch(SHEET_URL, {method:"POST", headers:{"Content-Type":"text/plain"}, body: JSON.stringify({type:"payment", name:localStorage.getItem("name"), mobile:localStorage.getItem("mobile"), user:localStorage.getItem("user"), password:localStorage.getItem("pass"), course:selectedCourse, amount:finalAmount, utr:utr})});
       let data = await res.json();
       if(data.result=="utr_used"){ alert("Ye UTR pehle se use ho chuka hai! Naya payment karo."); return; }
-    }catch(e){}
+    }catch(e){ alert("Network Error! Sheet se check nahi hua. Fir se try karo."); return; }
     usedUtrs.push(utr); localStorage.setItem("usedUtrs", JSON.stringify(usedUtrs));
-    alert("Thank You! UTR " + utr + " mil gaya. Amount "+finalAmount+" check karke confirm karenge.");
-    show('successBox');
+    document.getElementById('pendingUtrShow').innerText = utr;
+    document.getElementById('pendingAmtShow').innerText = "Rs. "+finalAmount;
+    show('pendingBox');
+  }
+  async function checkStatus(){
+    let mobile = localStorage.getItem("mobile");
+    try{
+      let res = await fetch(SHEET_URL + "?mobile=" + mobile);
+      let data = await res.json();
+      if(data.status=="APPROVED"){ alert("Payment Approved Ho Gaya! Admission Confirm!"); show('successBox'); }
+      else if(data.status=="PENDING"){ alert("Abhi bhi PENDING hai. Sir ne abhi check nahi kiya. Thodi der baad fir check karo."); }
+      else if(data.status=="REJECTED"){ alert("Ye UTR Galat Hai! Payment Reject Ho Gaya. Dobara sahi payment karo."); show('paymentBox'); }
+      else { alert("Abhi record nahi mila. Thodi der ruko."); }
+    }catch(e){ alert("Network Error! Fir se try karo."); }
   }
   function logout(){ show('loginBox'); }
 </script>
