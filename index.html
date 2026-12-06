@@ -6,58 +6,150 @@
 <title>King Aman - Computer Centre</title>
 <style>
   *{margin:0; box-sizing:border-box; font-family:sans-serif;}
-  body{background:linear-gradient(to right, #00aaff, #7b5cff); min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;}
-  .box{background:white; width:360px; padding:25px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); display:none; max-height:90vh; overflow-y:auto;}
+  body{background:#f5f7ff;}
+  /* HEADER - CSC jaisa */
+  .header{background:white; display:flex; justify-content:space-between; align-items:center; padding:10px 12px; position:sticky; top:0; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.1);}
+  .head-logo{display:flex; align-items:center; gap:8px;}
+  .head-circle{width:42px; height:42px; background:linear-gradient(135deg,#00aaff,#7b5cff); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; font-size:18px;}
+  .head-logo b{font-size:16px; line-height:1.1; color:#222;}
+  .head-logo small{font-size:10px; color:#7b5cff; letter-spacing:1px;}
+  .login-btn{background:#ff6b35; color:white; border:none; padding:9px 16px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:14px;}
+  /* HERO */
+  .hero{background:linear-gradient(180deg,#dbeeff,#f5f7ff); padding:25px 16px; text-align:center;}
+  .hero h1{font-size:26px; line-height:1.3; color:#ff6b35;}
+  .hero h1 span{color:#1a3a8a; display:block; margin-top:5px;}
+  .hero p{color:#444; font-size:14px; line-height:1.6; margin:12px 0;}
+  .hero-btns{display:flex; gap:10px; justify-content:center; margin-top:15px;}
+  .btn-reg{background:#ff6b35; color:white; border:none; padding:12px 20px; border-radius:8px; font-weight:bold; flex:1; cursor:pointer;}
+  .btn-log{background:white; color:#1a3a8a; border:2px solid #1a3a8a; padding:12px 20px; border-radius:8px; font-weight:bold; flex:1; cursor:pointer;}
+  /* SHAYARI BOX */
+  .shayari{background:white; margin:15px; padding:18px; border-radius:15px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.08); border-left:5px solid #ff6b35;}
+  .shayari h3{color:#7b5cff; margin-bottom:8px;}
+  .shayari p{font-size:15px; line-height:1.7; color:#333; font-style:italic;}
+  .shayari b{color:#ff6b35;}
+  /* ABOUT */
+  .section{margin:15px; background:white; padding:18px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.08);}
+  .section h3{color:#1a3a8a; font-size:18px; margin-bottom:10px;}
+  .section h3 span{color:#ff6b35;}
+  .section p, .section li{font-size:14px; line-height:1.7; color:#444;}
+  .section ul{padding-left:18px; margin-top:8px;}
+  .feature{display:flex; gap:10px; background:#eef4ff; padding:12px; border-radius:10px; margin-bottom:10px;}
+  .feature b{font-size:22px;}
+  .feature div{font-size:13px; color:#333; line-height:1.5;}
+  /* COURSE CARD */
+  .course-card{border:2px solid #eee; border-radius:12px; padding:13px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;}
+  .course-card b{font-size:15px;}
+  .course-card small{color:#666; font-size:12px;}
+  .course-card span{color:green; font-weight:bold; font-size:14px;}
+  .footer{background:#0a2a5e; color:white; text-align:center; padding:18px; font-size:13px; line-height:1.6;}
+  /* FORM BOX */
+  .box{background:white; width:360px; max-width:92%; padding:25px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); display:none; max-height:90vh; overflow-y:auto; margin:20px auto;}
   .box.active{display:block;}
-  /* LOGO STYLE */
-  .logo-circle{width:90px; height:90px; background:linear-gradient(135deg,#00aaff,#7b5cff); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; color:white; font-size:32px; font-weight:bold; box-shadow:0 5px 15px rgba(0,0,0,0.2); border:3px solid #fff; outline:2px solid #00aaff;}
-  .logo-title{font-size:22px; font-weight:bold; color:#222; margin-bottom:2px;}
-  .logo-sub{font-size:13px; color:#7b5cff; font-weight:bold; letter-spacing:1px; margin-bottom:15px;}
+  .logo-circle{width:80px; height:80px; background:linear-gradient(135deg,#00aaff,#7b5cff); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; color:white; font-size:30px; font-weight:bold;}
   h2{margin-bottom:5px;}
   p{color:#666; font-size:14px; margin-bottom:12px;}
-  input, select{width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:8px;}
+  input{width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:8px;}
   button{width:100%; padding:12px; background:#00aaff; color:white; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; margin-bottom:10px;}
   .course{border:2px solid #eee; border-radius:10px; padding:12px; margin-bottom:10px; text-align:left; cursor:pointer;}
   .course.selected{border-color:#00aaff; background:#eef8ff;}
-  .course b{font-size:15px;}
-  .course span{float:right; color:green; font-weight:bold;}
-  .course small{color:#666;}
+  .course b{font-size:15px;} .course span{float:right; color:green; font-weight:bold;} .course small{color:#666;}
   .amount{background:#d9eef5; padding:12px; border-radius:6px; font-size:22px; font-weight:bold; color:#2f4b8a; margin-bottom:12px;}
   .upi-box{background:#f0f0f0; padding:10px; border-radius:8px; font-size:13px; margin-bottom:12px;}
-  .link{font-size:14px; color:#555;}
-  .link span{color:#00aaff; font-weight:bold; cursor:pointer;}
+  .link{font-size:14px; color:#555;} .link span{color:#00aaff; font-weight:bold; cursor:pointer;}
+  .back{color:#666; font-size:13px; cursor:pointer; margin-top:5px; display:block;}
 </style>
 </head>
 <body>
 
-<div class="box active" id="registerBox">
-  <!-- LOGO YAHAN HAI -->
-  <div class="logo-circle">KA</div>
-  <div class="logo-title">King Aman</div>
-  <div class="logo-sub">COMPUTER CENTRE</div>
+<!-- HOME PAGE - FULL SCREEN -->
+<div id="homePage">
+  <div class="header">
+    <div class="head-logo">
+      <div class="head-circle">KA</div>
+      <div><b>King Aman</b><br><small>COMPUTER CENTRE</small></div>
+    </div>
+    <button class="login-btn" onclick="show('loginBox'); window.scrollTo(0,0);">➜ Login</button>
+  </div>
 
+  <div class="hero">
+    <h1>Your Trusted Neighbourhood <span>Computer Centre for All Digital Skills</span></h1>
+    <p>King Aman Computer Centre aapko sikha raha hai Computer ki duniya - Basic se lekar Advance tak. Yahan sirf Course nahi, <b>Future</b> banta hai.</p>
+    <div class="hero-btns">
+      <button class="btn-reg" onclick="show('registerBox'); window.scrollTo(0,0);">✦ Join Us - Register</button>
+      <button class="btn-log" onclick="show('loginBox'); window.scrollTo(0,0);">Login Karo</button>
+    </div>
+  </div>
+
+  <div class="shayari">
+    <h3>✨ Ek Shayari Aapke Naam ✨</h3>
+    <p>"Computer seekh lo mere dost,<br>Ye waqt ki sabse badi zaroorat hai,<br><b>Jo aaj keyboard pe ungli chalana seekh gaya,</b><br>Kal duniya uske ishaaro pe chalegi."</p>
+    <p style="margin-top:10px;">"Mehnat itni khamoshi se karo,<br>Ki safalta shor macha de,<br><b>King Aman Centre me jo seekh gaya,</b><br>Uska future khud roshan ho jaye." ❤️</p>
+  </div>
+
+  <div class="section">
+    <h3>🏫 Hamare <span>Centre Ke Baare Me</span></h3>
+    <p>King Aman Computer Centre Lucknow ka bharosemand centre hai. Yahan hum har student ko apne bache jaisa sikhate hai. Jisko computer ka <b>C</b> bhi nahi aata, wo bhi yahan se <b>Expert</b> banke nikalta hai.</p>
+    <ul>
+      <li>✅ 100% Practical Classes - Sirf Theory Nahi</li>
+      <li>✅ Hindi + English Dono Me Samjhaya Jata Hai</li>
+      <li>✅ Govt. Job ke liye CCC, Typing, Tally Special</li>
+      <li>✅ Ek Baar Fees - Baar Baar Seekh Sakte Ho</li>
+      <li>✅ Certificate + Job Guidance Free</li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <h3>💻 Computer <span>Kyun Seekhna Zaroori Hai?</span></h3>
+    <div class="feature"><b>🏛️</b><div><b>Sarkari Naukri ke liye</b><br>Har Sarkari Form, Exam, CCC me Computer manga jata hai.</div></div>
+    <div class="feature"><b>💼</b><div><b>Private Job ke liye</b><br>Dukaan, Office, Bank - Har jagah Computer wala chahiye.</div></div>
+    <div class="feature"><b>💰</b><div><b>Apna Kaam ke liye</b><br>Photoshop, Tally seekh ke apni dukaan / CSC khol sakte ho.</div></div>
+    <div class="feature"><b>🌍</b><div><b>Duniya se Judne ke liye</b><br>Internet, Email, Online Kaam - Sab Computer se hota hai.</div></div>
+  </div>
+
+  <div class="section">
+    <h3>📚 Hamare <span>Popular Courses</span></h3>
+    <div class="course-card"><div><b>💻 DCA Course</b><br><small>Basic + MS Office + Internet</small></div><span>Rs. 5</span></div>
+    <div class="course-card"><div><b>🖥️ ADCA Course</b><br><small>DCA + Tally + Photoshop</small></div><span>Rs. 5</span></div>
+    <div class="course-card"><div><b>📊 Tally + GST</b><br><small>Accounting, Billing</small></div><span>Rs. 5</span></div>
+    <div class="course-card"><div><b>⌨️ Typing Course</b><br><small>Hindi / English 30-40 WPM</small></div><span>Rs. 5</span></div>
+    <button style="background:#ff6b35;" onclick="show('registerBox'); window.scrollTo(0,0);">ABHI ADMISSION LO - REGISTER KARO</button>
+  </div>
+
+  <div class="footer">
+    <b>King Aman Computer Centre</b><br>
+    Seekho, Aage Badho, Safal Bano!<br>
+    📍 Lucknow, Uttar Pradesh<br>
+    ⚠️ Apna Login ID / Password kisi se share na karein.
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="box" id="registerBox">
+  <div class="logo-circle">KA</div>
   <h2>Registration</h2>
-  <p>Apna Account Banao</p>
+  <p>King Aman Computer Centre</p>
   <input type="text" id="regName" placeholder="Full Name">
   <input type="tel" id="regMobile" placeholder="Mobile Number - 10 digit" maxlength="10">
   <input type="text" id="regUser" placeholder="Create Username">
   <input type="password" id="regPass" placeholder="Create Password">
   <button onclick="register()">REGISTER</button>
   <div class="link">Pehle se account hai? <span onclick="show('loginBox')">Login Karo</span></div>
+  <span class="back" onclick="showHome()">← Home Pe Wapas Jao</span>
 </div>
 
+<!-- LOGIN -->
 <div class="box" id="loginBox">
   <div class="logo-circle">KA</div>
-  <div class="logo-title">King Aman</div>
-  <div class="logo-sub">COMPUTER CENTRE</div>
   <h2>Student Login</h2>
   <p>Apne Account me Login Karo</p>
   <input type="text" id="loginUser" placeholder="Enter Username">
   <input type="password" id="loginPass" placeholder="Enter Password">
   <button onclick="login()">LOGIN</button>
   <div class="link">Account nahi hai? <span onclick="show('registerBox')">Register Karo</span></div>
+  <span class="back" onclick="showHome()">← Home Pe Wapas Jao</span>
 </div>
 
+<!-- COURSE -->
 <div class="box" id="courseBox">
   <h2>Course Chuno</h2>
   <p>Welcome, <b id="welcomeName">Student</b></p>
@@ -70,6 +162,7 @@
   <button onclick="goPayment()">CONTINUE - PAY</button>
 </div>
 
+<!-- PAYMENT -->
 <div class="box" id="paymentBox">
   <h2>Online Payment</h2>
   <p id="courseNameShow">DCA Course</p>
@@ -84,6 +177,7 @@
   <div class="link"><span onclick="logout()">Logout</span></div>
 </div>
 
+<!-- PENDING -->
 <div class="box" id="pendingBox">
   <h2>⏳ Payment Check Ho Raha Hai...</h2>
   <p>UTR: <b id="pendingUtrShow"></b><br>Amount: <b id="pendingAmtShow"></b></p>
@@ -92,6 +186,7 @@
   <button onclick="logout()">Logout</button>
 </div>
 
+<!-- SUCCESS -->
 <div class="box" id="successBox">
   <h2>✅ Payment Done!</h2>
   <p>Thank You! Tumhara admission ho gaya.</p>
@@ -115,8 +210,14 @@
   makeNewOrder();
   let SHEET_URL = "https://script.google.com/macros/s/AKfycbwh49dzamDzaF0YFGfJFpF9TcUn6gOhrwN2JN7r6HPj1nxxABz6_LuxujqipzplCu63/exec";
   function show(id){
+    document.getElementById('homePage').style.display='none';
     document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+  }
+  function showHome(){
+    document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
+    document.getElementById('homePage').style.display='block';
+    window.scrollTo(0,0);
   }
   function sendToSheet(obj){
     fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(obj)});
@@ -165,7 +266,10 @@
     document.getElementById('welcomeName').innerText=localStorage.getItem("name");
     document.getElementById('payName').value=localStorage.getItem("name");
     document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
-    show('courseBox');
+    document.getElementById('homePage').style.display='none';
+    document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
+    document.getElementById('courseBox').classList.add('active');
+    window.scrollTo(0,0);
   }
   function selectCourse(el, name){
     document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected'));
