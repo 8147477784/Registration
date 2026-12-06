@@ -9,11 +9,14 @@
   body{background:linear-gradient(to right, #00aaff, #7b5cff); min-height:100vh; display:flex; justify-content:center; align-items:center; padding:20px;}
   .box{background:white; width:360px; padding:25px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); display:none; max-height:90vh; overflow-y:auto;}
   .box.active{display:block;}
+  /* LOGO STYLE */
+  .logo-circle{width:90px; height:90px; background:linear-gradient(135deg,#00aaff,#7b5cff); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; color:white; font-size:32px; font-weight:bold; box-shadow:0 5px 15px rgba(0,0,0,0.2); border:3px solid #fff; outline:2px solid #00aaff;}
+  .logo-title{font-size:22px; font-weight:bold; color:#222; margin-bottom:2px;}
+  .logo-sub{font-size:13px; color:#7b5cff; font-weight:bold; letter-spacing:1px; margin-bottom:15px;}
   h2{margin-bottom:5px;}
   p{color:#666; font-size:14px; margin-bottom:12px;}
   input, select{width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:8px;}
   button{width:100%; padding:12px; background:#00aaff; color:white; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; margin-bottom:10px;}
-  .pay-btn{background:#5f259f;}
   .course{border:2px solid #eee; border-radius:10px; padding:12px; margin-bottom:10px; text-align:left; cursor:pointer;}
   .course.selected{border-color:#00aaff; background:#eef8ff;}
   .course b{font-size:15px;}
@@ -28,8 +31,13 @@
 <body>
 
 <div class="box active" id="registerBox">
+  <!-- LOGO YAHAN HAI -->
+  <div class="logo-circle">KA</div>
+  <div class="logo-title">King Aman</div>
+  <div class="logo-sub">COMPUTER CENTRE</div>
+
   <h2>Registration</h2>
-  <p>King Aman Computer Centre</p>
+  <p>Apna Account Banao</p>
   <input type="text" id="regName" placeholder="Full Name">
   <input type="tel" id="regMobile" placeholder="Mobile Number - 10 digit" maxlength="10">
   <input type="text" id="regUser" placeholder="Create Username">
@@ -39,6 +47,9 @@
 </div>
 
 <div class="box" id="loginBox">
+  <div class="logo-circle">KA</div>
+  <div class="logo-title">King Aman</div>
+  <div class="logo-sub">COMPUTER CENTRE</div>
   <h2>Student Login</h2>
   <p>Apne Account me Login Karo</p>
   <input type="text" id="loginUser" placeholder="Enter Username">
@@ -63,13 +74,12 @@
   <h2>Online Payment</h2>
   <p id="courseNameShow">DCA Course</p>
   <div class="amount" id="amountShow">Rs. 5</div>
-  <p><b>Scanner se Pay Karo - <span id="orderShow"></span></b></p>
+  <p><b>QR Scan Karke Pay Karo - <span id="orderShow"></span></b></p>
   <img src="https://i.ibb.co/SXSwSGKH/Whats-App-Image-2026-12-04-at-1-31-27-PM.jpg" style="width:100%; border-radius:15px;">
   <div class="upi-box">UPI ID: <b>tej754898-1@okhdfcbank</b><br>Name: King Aman<br><span style="color:red;">Sahi Amount hi bhejo, warna fail hoga</span></div>
   <input type="text" id="payName" placeholder="Student Name">
   <input type="tel" id="payMobile" placeholder="Mobile Number">
   <input type="text" id="utrInput" placeholder="UTR / Transaction ID daalo (12 digit)" maxlength="12">
-  <button class="pay-btn" onclick="payUPI()">PAY - UPI APP SE</button>
   <button onclick="submitUTR()">MAINE PAY KAR DIYA - SUBMIT</button>
   <div class="link"><span onclick="logout()">Logout</span></div>
 </div>
@@ -97,26 +107,20 @@
   let selectedCourse = "DCA Course";
   let orderId = "";
   let finalAmount = "";
-
   function makeNewOrder(){
     orderId = "KA" + Date.now().toString().slice(-6);
     let uniquePaisa = Math.floor(Math.random()*90)+10;
     finalAmount = "5." + uniquePaisa;
   }
   makeNewOrder();
-
-  // NAYA WEB APP LINK - ADD HO GAYA HAI
   let SHEET_URL = "https://script.google.com/macros/s/AKfycbwh49dzamDzaF0YFGfJFpF9TcUn6gOhrwN2JN7r6HPj1nxxABz6_LuxujqipzplCu63/exec";
-
   function show(id){
     document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
     document.getElementById(id).classList.add('active');
   }
-
   function sendToSheet(obj){
     fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(obj)});
   }
-
   function register(){
     let name=document.getElementById('regName').value.trim();
     let mobile=document.getElementById('regMobile').value.trim();
@@ -132,7 +136,6 @@
     localStorage.setItem("user",user); localStorage.setItem("pass",pass); localStorage.setItem("name",name); localStorage.setItem("mobile",mobile);
     alert("Registration Ho Gaya! Ab Login Karo"); show('loginBox');
   }
-
   function login(){
     let user=document.getElementById('loginUser').value.trim();
     let pass=document.getElementById('loginPass').value.trim();
@@ -147,7 +150,6 @@
     s.src = SHEET_URL + "?action=login&user=" + encodeURIComponent(user) + "&pass=" + encodeURIComponent(pass) + "&callback=gotLogin";
     document.body.appendChild(s);
   }
-
   function gotLogin(data){
     if(data.result=="success"){
       localStorage.setItem("user", data.user);
@@ -159,19 +161,16 @@
       alert("Galat Username ya Password! Pehle Register karo.");
     }
   }
-
   function openCoursePage(){
     document.getElementById('welcomeName').innerText=localStorage.getItem("name");
     document.getElementById('payName').value=localStorage.getItem("name");
     document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
     show('courseBox');
   }
-  
   function selectCourse(el, name){
     document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected'));
     el.classList.add('selected'); selectedCourse=name;
   }
-
   function goPayment(){
     makeNewOrder();
     document.getElementById('courseNameShow').innerText=selectedCourse;
@@ -179,12 +178,6 @@
     document.getElementById('orderShow').innerText="Order: "+orderId;
     show('paymentBox');
   }
-
-  function payUPI(){
-    let upiLink = "upi://pay?pa=tej754898-1@okhdfcbank&pn=King Aman&am="+finalAmount+"&cu=INR&tn="+orderId;
-    window.location.href = upiLink;
-  }
-
   function submitUTR(){
     let utr = document.getElementById('utrInput').value.trim();
     if(utr.length!=12 || isNaN(utr)){alert("Sahi 12 digit ka UTR dalo!"); return;}
@@ -196,7 +189,6 @@
     document.getElementById('pendingAmtShow').innerText = "Rs. "+finalAmount;
     show('pendingBox');
   }
-
   function checkStatus(){
     let mobile = localStorage.getItem("mobile");
     let old = document.getElementById('jsonpScript');
@@ -206,7 +198,6 @@
     s.src = SHEET_URL + "?mobile=" + mobile + "&callback=gotStatus";
     document.body.appendChild(s);
   }
-
   function gotStatus(data){
     let st = (data.status || "").toUpperCase();
     if(st=="APPROVED"){ alert("Payment Approved Ho Gaya! Admission Confirm!"); show('successBox'); }
@@ -214,7 +205,6 @@
     else if(st=="REJECTED"){ alert("Ye UTR Galat Hai! Payment Reject Ho Gaya. Dobara sahi payment karo."); show('paymentBox'); }
     else { alert("Abhi record nahi mila. Thodi der ruko."); }
   }
-
   function logout(){ show('loginBox'); }
 </script>
 </body>
