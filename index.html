@@ -161,7 +161,7 @@ function openCoursePage(){
   document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
   show('courseBox');
 }
-  }
+  
   function selectCourse(el, name){
     document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected'));
     el.classList.add('selected'); selectedCourse=name;
