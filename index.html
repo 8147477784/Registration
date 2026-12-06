@@ -2,6 +2,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>King Aman - Computer Centre</title>
 <style>
   *{margin:0; box-sizing:border-box; font-family:sans-serif;}
@@ -94,12 +95,19 @@
 
 <script>
   let selectedCourse = "DCA Course";
-  let orderId = "KA" + Date.now().toString().slice(-6);
-  let uniquePaisa = Math.floor(Math.random()*90)+10;
-  let finalAmount = "5." + uniquePaisa;
+  let orderId = "";
+  let finalAmount = "";
 
-  // YAHAN APPS SCRIPT KA NAYA LINK DALO
-  let SHEET_URL = "https://script.google.com/macros/s/AKfycby0irty8SEHDhDxLRLyJeUw83P48x7HfPqft0FrjEz79kY-xupruwsgX3qDlocD5Tmarw/exec";
+  function makeNewOrder(){
+    orderId = "KA" + Date.now().toString().slice(-6);
+    let uniquePaisa = Math.floor(Math.random()*90)+10;
+    finalAmount = "5." + uniquePaisa;
+  }
+  makeNewOrder();
+
+  // NAYA WEB APP LINK - ADD HO GAYA HAI
+  let SHEET_URL = "https://script.google.com/macros/s/AKfycbwh49dzamDzaF0YFGfJFpF9TcUn6gOhrwN2JN7r6HPj1nxxABz6_LuxujqipzplCu63/exec";
+
   function show(id){
     document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
     document.getElementById(id).classList.add('active');
@@ -116,6 +124,7 @@
     let pass=document.getElementById('regPass').value.trim();
     if(name==""||user==""||pass==""){alert("Sab bhariye!");return;}
     if(mobile.length!=10 || isNaN(mobile)){alert("Sahi 10 digit Mobile dalo!");return;}
+    if(pass.length<4){alert("Password kam se kam 4 ka rakho!");return;}
     let used = JSON.parse(localStorage.getItem("usedMobiles") || "[]");
     if(used.includes(mobile)){ alert("Ye Mobile pehle se Register hai! Ek number se ek hi baar."); return; }
     sendToSheet({type:"register", name:name, mobile:mobile, user:user, password:pass});
@@ -125,67 +134,69 @@
   }
 
   function login(){
-  let user=document.getElementById('loginUser').value.trim();
-  let pass=document.getElementById('loginPass').value.trim();
-  if(user==""||pass==""){alert("Username Password dalo!");return;}
-
-  if(user==localStorage.getItem("user") && pass==localStorage.getItem("pass")){
-    openCoursePage();
-    return;
+    let user=document.getElementById('loginUser').value.trim();
+    let pass=document.getElementById('loginPass').value.trim();
+    if(user==""||pass==""){alert("Username Password dalo!");return;}
+    if(user==localStorage.getItem("user") && pass==localStorage.getItem("pass")){
+      openCoursePage(); return;
+    }
+    let old = document.getElementById('loginScript');
+    if(old) old.remove();
+    let s = document.createElement('script');
+    s.id = 'loginScript';
+    s.src = SHEET_URL + "?action=login&user=" + encodeURIComponent(user) + "&pass=" + encodeURIComponent(pass) + "&callback=gotLogin";
+    document.body.appendChild(s);
   }
 
-  let old = document.getElementById('loginScript');
-  if(old) old.remove();
-  let s = document.createElement('script');
-  s.id = 'loginScript';
-  s.src = SHEET_URL + "?action=login&user=" + encodeURIComponent(user) + "&pass=" + encodeURIComponent(pass) + "&callback=gotLogin";
-  document.body.appendChild(s);
-}
-
-function gotLogin(data){
-  if(data.result=="success"){
-    localStorage.setItem("user", data.user);
-    localStorage.setItem("pass", document.getElementById('loginPass').value.trim());
-    localStorage.setItem("name", data.name);
-    localStorage.setItem("mobile", data.mobile);
-    openCoursePage();
-  } else {
-    alert("Galat Username ya Password! Pehle Register karo.");
+  function gotLogin(data){
+    if(data.result=="success"){
+      localStorage.setItem("user", data.user);
+      localStorage.setItem("pass", document.getElementById('loginPass').value.trim());
+      localStorage.setItem("name", data.name);
+      localStorage.setItem("mobile", data.mobile);
+      openCoursePage();
+    } else {
+      alert("Galat Username ya Password! Pehle Register karo.");
+    }
   }
-}
 
-function openCoursePage(){
-  document.getElementById('welcomeName').innerText=localStorage.getItem("name");
-  document.getElementById('payName').value=localStorage.getItem("name");
-  document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
-  show('courseBox');
-}
+  function openCoursePage(){
+    document.getElementById('welcomeName').innerText=localStorage.getItem("name");
+    document.getElementById('payName').value=localStorage.getItem("name");
+    document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
+    show('courseBox');
+  }
   
   function selectCourse(el, name){
     document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected'));
     el.classList.add('selected'); selectedCourse=name;
   }
+
   function goPayment(){
+    makeNewOrder();
     document.getElementById('courseNameShow').innerText=selectedCourse;
     document.getElementById('amountShow').innerText="Rs. "+finalAmount;
     document.getElementById('orderShow').innerText="Order: "+orderId;
     show('paymentBox');
   }
+
   function payUPI(){
     let upiLink = "upi://pay?pa=tej754898-1@okhdfcbank&pn=King Aman&am="+finalAmount+"&cu=INR&tn="+orderId;
     window.location.href = upiLink;
   }
+
   function submitUTR(){
     let utr = document.getElementById('utrInput').value.trim();
     if(utr.length!=12 || isNaN(utr)){alert("Sahi 12 digit ka UTR dalo!"); return;}
     let usedUtrs = JSON.parse(localStorage.getItem("usedUtrs") || "[]");
     if(usedUtrs.includes(utr)){ alert("Ye UTR pehle se use ho chuka hai! Purana UTR mat dalo."); return; }
-    sendToSheet({type:"payment", name:localStorage.getItem("name"), mobile:localStorage.getItem("mobile"), user:localStorage.getItem("user"), password:localStorage.getItem("pass"), course:selectedCourse, amount:finalAmount, utr:utr});
+    sendToSheet({type:"payment", name:localStorage.getItem("name"), mobile:localStorage.getItem("mobile"), user:localStorage.getItem("user"), password:localStorage.getItem("pass"), course:selectedCourse, amount:finalAmount, utr:utr, orderId:orderId});
     usedUtrs.push(utr); localStorage.setItem("usedUtrs", JSON.stringify(usedUtrs));
     document.getElementById('pendingUtrShow').innerText = utr;
     document.getElementById('pendingAmtShow').innerText = "Rs. "+finalAmount;
     show('pendingBox');
   }
+
   function checkStatus(){
     let mobile = localStorage.getItem("mobile");
     let old = document.getElementById('jsonpScript');
@@ -195,12 +206,15 @@ function openCoursePage(){
     s.src = SHEET_URL + "?mobile=" + mobile + "&callback=gotStatus";
     document.body.appendChild(s);
   }
+
   function gotStatus(data){
-    if(data.status=="APPROVED"){ alert("Payment Approved Ho Gaya! Admission Confirm!"); show('successBox'); }
-    else if(data.status=="PENDING"){ alert("Abhi bhi PENDING hai. Sir ne abhi check nahi kiya. Thodi der baad fir check karo."); }
-    else if(data.status=="REJECTED"){ alert("Ye UTR Galat Hai! Payment Reject Ho Gaya. Dobara sahi payment karo."); show('paymentBox'); }
+    let st = (data.status || "").toUpperCase();
+    if(st=="APPROVED"){ alert("Payment Approved Ho Gaya! Admission Confirm!"); show('successBox'); }
+    else if(st=="PENDING"){ alert("Abhi bhi PENDING hai. Sir ne abhi check nahi kiya. Thodi der baad fir check karo."); }
+    else if(st=="REJECTED"){ alert("Ye UTR Galat Hai! Payment Reject Ho Gaya. Dobara sahi payment karo."); show('paymentBox'); }
     else { alert("Abhi record nahi mila. Thodi der ruko."); }
   }
+
   function logout(){ show('loginBox'); }
 </script>
 </body>
