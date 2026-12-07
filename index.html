@@ -3,18 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>King Aman - Computer Centre</title>
+<title>AMAN COMPUTER CENTER - Registration | Bhatpar Rani</title>
+<meta name="description" content="Aman Computer Center Bhatpar Rani me Admission Open. DCA, ADCA, CCC, Tally Course. Registration Form. Mob: 8127615086">
+<meta name="keywords" content="Aman Computer Center, Bhatpar Rani Computer Center, Bhatpar Rani DCA Course, Aman Registration Bhatpar Rani">
 <style>
   *{margin:0; box-sizing:border-box; font-family:sans-serif;}
   body{background:#f5f7ff;}
-  /* HEADER - CSC jaisa */
   .header{background:white; display:flex; justify-content:space-between; align-items:center; padding:10px 12px; position:sticky; top:0; z-index:10; box-shadow:0 2px 10px rgba(0,0,0,0.1);}
   .head-logo{display:flex; align-items:center; gap:8px;}
   .head-circle{width:42px; height:42px; background:linear-gradient(135deg,#00aaff,#7b5cff); border-radius:50%; display:flex; align-items:center; justify-content:center; color:white; font-weight:bold; font-size:18px;}
   .head-logo b{font-size:16px; line-height:1.1; color:#222;}
   .head-logo small{font-size:10px; color:#7b5cff; letter-spacing:1px;}
   .login-btn{background:#ff6b35; color:white; border:none; padding:9px 16px; border-radius:6px; font-weight:bold; cursor:pointer; font-size:14px;}
-  /* HERO */
   .hero{background:linear-gradient(180deg,#dbeeff,#f5f7ff); padding:25px 16px; text-align:center;}
   .hero h1{font-size:26px; line-height:1.3; color:#ff6b35;}
   .hero h1 span{color:#1a3a8a; display:block; margin-top:5px;}
@@ -22,12 +22,10 @@
   .hero-btns{display:flex; gap:10px; justify-content:center; margin-top:15px;}
   .btn-reg{background:#ff6b35; color:white; border:none; padding:12px 20px; border-radius:8px; font-weight:bold; flex:1; cursor:pointer;}
   .btn-log{background:white; color:#1a3a8a; border:2px solid #1a3a8a; padding:12px 20px; border-radius:8px; font-weight:bold; flex:1; cursor:pointer;}
-  /* SHAYARI BOX */
   .shayari{background:white; margin:15px; padding:18px; border-radius:15px; text-align:center; box-shadow:0 5px 15px rgba(0,0,0,0.08); border-left:5px solid #ff6b35;}
   .shayari h3{color:#7b5cff; margin-bottom:8px;}
   .shayari p{font-size:15px; line-height:1.7; color:#333; font-style:italic;}
   .shayari b{color:#ff6b35;}
-  /* ABOUT */
   .section{margin:15px; background:white; padding:18px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.08);}
   .section h3{color:#1a3a8a; font-size:18px; margin-bottom:10px;}
   .section h3 span{color:#ff6b35;}
@@ -36,19 +34,19 @@
   .feature{display:flex; gap:10px; background:#eef4ff; padding:12px; border-radius:10px; margin-bottom:10px;}
   .feature b{font-size:22px;}
   .feature div{font-size:13px; color:#333; line-height:1.5;}
-  /* COURSE CARD */
   .course-card{border:2px solid #eee; border-radius:12px; padding:13px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;}
   .course-card b{font-size:15px;}
   .course-card small{color:#666; font-size:12px;}
   .course-card span{color:green; font-weight:bold; font-size:14px;}
   .footer{background:#0a2a5e; color:white; text-align:center; padding:18px; font-size:13px; line-height:1.6;}
-  /* FORM BOX */
   .box{background:white; width:360px; max-width:92%; padding:25px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); display:none; max-height:90vh; overflow-y:auto; margin:20px auto;}
   .box.active{display:block;}
-  .logo-circle{width:80px; height:80px; background:linear-gradient(135deg,#00aaff,#7b5cff); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; color:white; font-size:30px; font-weight:bold;}
+  .logo-circle{width:80px; height:80px; background:linear-gradient(135deg,#00aaff,#7b5cff); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; color:white; font-size:30px; font-weight:bold; overflow:hidden;}
+  .logo-circle img{width:100%; height:100%; object-fit:cover;}
   h2{margin-bottom:5px;}
   p{color:#666; font-size:14px; margin-bottom:12px;}
-  input{width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:8px;}
+  input, select, textarea{width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:8px; font-size:14px; background:white;}
+  label{font-size:13px; font-weight:bold; display:block; text-align:left; margin-bottom:4px; color:#333;}
   button{width:100%; padding:12px; background:#00aaff; color:white; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; margin-bottom:10px;}
   .course{border:2px solid #eee; border-radius:10px; padding:12px; margin-bottom:10px; text-align:left; cursor:pointer;}
   .course.selected{border-color:#00aaff; background:#eef8ff;}
@@ -57,23 +55,29 @@
   .upi-box{background:#f0f0f0; padding:10px; border-radius:8px; font-size:13px; margin-bottom:12px;}
   .link{font-size:14px; color:#555;} .link span{color:#00aaff; font-weight:bold; cursor:pointer;}
   .back{color:#666; font-size:13px; cursor:pointer; margin-top:5px; display:block;}
+  #photoPreview{width:100px; height:100px; border-radius:50%; object-fit:cover; display:none; margin:0 auto 10px auto; border:3px solid #00aaff;}
+  @media print{ body *{visibility:hidden;} #printArea, #printArea *{visibility:visible;} #printArea{position:absolute; left:0; top:0; width:100%; display:block !important;} }
+  #printArea{display:none; background:white; padding:20px; color:#000; text-align:left;}
+  #printArea h2{color:#1a3a8a; text-align:center;}
+  #printArea table{width:100%; border-collapse:collapse; margin-top:15px;}
+  #printArea td{border:1px solid #000; padding:8px; font-size:14px;}
+  #printArea img{width:110px; height:130px; object-fit:cover; border:1px solid #000; float:right;}
 </style>
 </head>
 <body>
 
-<!-- HOME PAGE - FULL SCREEN -->
 <div id="homePage">
   <div class="header">
     <div class="head-logo">
-      <div class="head-circle">KA</div>
-      <div><b>King Aman</b><br><small>COMPUTER CENTRE</small></div>
+      <div class="head-circle">A</div>
+      <div><b>Aman</b><br><small>COMPUTER CENTRE</small></div>
     </div>
     <button class="login-btn" onclick="show('loginBox'); window.scrollTo(0,0);">➜ Login</button>
   </div>
 
   <div class="hero">
     <h1>Your Trusted Neighbourhood <span>Computer Centre for All Digital Skills</span></h1>
-    <p>King Aman Computer Centre aapko sikha raha hai Computer ki duniya - Basic se lekar Advance tak. Yahan sirf Course nahi, <b>Future</b> banta hai.</p>
+    <p>Aman Computer Centre Bhatpar Rani aapko sikha raha hai Computer ki duniya - Basic se lekar Advance tak. Yahan sirf Course nahi, <b>Future</b> banta hai.</p>
     <div class="hero-btns">
       <button class="btn-reg" onclick="show('registerBox'); window.scrollTo(0,0);">✦ Join Us - Register</button>
       <button class="btn-log" onclick="show('loginBox'); window.scrollTo(0,0);">Login Karo</button>
@@ -83,12 +87,12 @@
   <div class="shayari">
     <h3>✨ Ek Shayari Aapke Naam ✨</h3>
     <p>"Computer seekh lo mere dost,<br>Ye waqt ki sabse badi zaroorat hai,<br><b>Jo aaj keyboard pe ungli chalana seekh gaya,</b><br>Kal duniya uske ishaaro pe chalegi."</p>
-    <p style="margin-top:10px;">"Mehnat itni khamoshi se karo,<br>Ki safalta shor macha de,<br><b>King Aman Centre me jo seekh gaya,</b><br>Uska future khud roshan ho jaye." ❤️</p>
+    <p style="margin-top:10px;">"Mehnat itni khamoshi se karo,<br>Ki safalta shor macha de,<br><b>Aman Centre me jo seekh gaya,</b><br>Uska future khud roshan ho jaye." ❤️</p>
   </div>
 
   <div class="section">
     <h3>🏫 Hamare <span>Centre Ke Baare Me</span></h3>
-    <p>King Aman Computer Centre Lucknow ka bharosemand centre hai. Yahan hum har student ko apne bache jaisa sikhate hai. Jisko computer ka <b>C</b> bhi nahi aata, wo bhi yahan se <b>Expert</b> banke nikalta hai.</p>
+    <p>Aman Computer Centre Bhatpar Rani ka bharosemand centre hai. Yahan hum har student ko apne bache jaisa sikhate hai. Jisko computer ka <b>C</b> bhi nahi aata, wo bhi yahan se <b>Expert</b> banke nikalta hai.</p>
     <ul>
       <li>✅ 100% Practical Classes - Sirf Theory Nahi</li>
       <li>✅ Hindi + English Dono Me Samjhaya Jata Hai</li>
@@ -113,33 +117,59 @@
     <div class="course-card"><div><b>📊 Tally + GST</b><br><small>Accounting, Billing</small></div><span>Rs. 5</span></div>
     <div class="course-card"><div><b>⌨️ Typing Course</b><br><small>Hindi / English 30-40 WPM</small></div><span>Rs. 5</span></div>
     <button style="background:#ff6b35;" onclick="show('registerBox'); window.scrollTo(0,0);">ABHI ADMISSION LO - REGISTER KARO</button>
+    <button style="background:#25D366;" onclick="window.open('https://wa.me/918127615086?text=Hello%20Sir,%20Aman%20Computer%20Center%20Bhatpar%20Rani%20me%20Admission%20lena%20hai','_blank')">📱 WhatsApp Pe Baat Karo - 8127615086</button>
   </div>
 
   <div class="footer">
-    <b>King Aman Computer Centre</b><br>
+    <b>Aman Computer Centre</b><br>
     Seekho, Aage Badho, Safal Bano!<br>
-    📍 Lucknow, Uttar Pradesh<br>
+    📍 Bhatpar Rani, Uttar Pradesh<br>
+    📞 8127615086<br>
     ⚠️ Apna Login ID / Password kisi se share na karein.
   </div>
 </div>
 
-<!-- REGISTER -->
+<!-- REGISTER - FULL FORM -->
 <div class="box" id="registerBox">
-  <div class="logo-circle">KA</div>
-  <h2>Registration</h2>
-  <p>King Aman Computer Centre</p>
+  <div class="logo-circle">A</div>
+  <h2>Registration Form</h2>
+  <p>Aman Computer Centre - Bhatpar Rani</p>
+  <img id="photoPreview">
+  <label>Student Photo</label>
+  <input type="file" id="regPhoto" accept="image/*" onchange="previewPhoto(this)">
+  <label>Full Name *</label>
   <input type="text" id="regName" placeholder="Full Name">
+  <label>Father Name *</label>
+  <input type="text" id="regFather" placeholder="Father Name">
+  <label>Mobile Number *</label>
   <input type="tel" id="regMobile" placeholder="Mobile Number - 10 digit" maxlength="10">
+  <label>Aadhar Number</label>
+  <input type="tel" id="regAadhar" placeholder="Aadhar - 12 digit" maxlength="12">
+  <label>Date of Birth</label>
+  <input type="date" id="regDob">
+  <label>Gender</label>
+  <select id="regGender"><option value="">Gender Chuno</option><option>Male</option><option>Female</option><option>Other</option></select>
+  <label>Qualification</label>
+  <select id="regQuali"><option value="">Qualification Chuno</option><option>8th Pass</option><option>10th Pass</option><option>12th Pass</option><option>Graduate (BA/BSc/BCom)</option><option>Post Graduate</option><option>Other</option></select>
+  <label>Course Chuno *</label>
+  <select id="regCourse"><option>DCA Course</option><option>ADCA Course</option><option>Tally + GST Course</option><option>CCC Course</option><option>Typing Course</option><option>Photoshop Course</option></select>
+  <label>Gaon / Mohalla *</label>
+  <input type="text" id="regGaon" placeholder="Gaon / Mohalla - Bhatpar Rani">
+  <label>Full Address</label>
+  <textarea id="regAddress" rows="2" placeholder="Full Address"></textarea>
+  <label>Create Username *</label>
   <input type="text" id="regUser" placeholder="Create Username">
+  <label>Create Password *</label>
   <input type="password" id="regPass" placeholder="Create Password">
   <button onclick="register()">REGISTER</button>
+  <button style="background:#25D366;" onclick="sendWhatsApp()">📱 WhatsApp Pe Admission Bhejo</button>
   <div class="link">Pehle se account hai? <span onclick="show('loginBox')">Login Karo</span></div>
   <span class="back" onclick="showHome()">← Home Pe Wapas Jao</span>
 </div>
 
 <!-- LOGIN -->
 <div class="box" id="loginBox">
-  <div class="logo-circle">KA</div>
+  <div class="logo-circle">A</div>
   <h2>Student Login</h2>
   <p>Apne Account me Login Karo</p>
   <input type="text" id="loginUser" placeholder="Enter Username">
@@ -160,6 +190,7 @@
   <div class="course" onclick="selectCourse(this,'Typing Course')"><b>⌨️ Hindi / English Typing</b><span>Rs. 5</span><br><small>30 / 40 WPM Speed - Govt. Exam ke liye</small></div>
   <div class="course" onclick="selectCourse(this,'Photoshop Course')"><b>🎨 Photoshop + Design</b><span>Rs. 5</span><br><small>Photo Editing, Poster, Banner Design</small></div>
   <button onclick="goPayment()">CONTINUE - PAY</button>
+  <button style="background:#333;" onclick="printForm()">🖨️ FORM PRINT KARO</button>
 </div>
 
 <!-- PAYMENT -->
@@ -169,7 +200,7 @@
   <div class="amount" id="amountShow">Rs. 5</div>
   <p><b>QR Scan Karke Pay Karo - <span id="orderShow"></span></b></p>
   <img src="https://i.ibb.co/SXSwSGKH/Whats-App-Image-2026-12-04-at-1-31-27-PM.jpg" style="width:100%; border-radius:15px;">
-  <div class="upi-box">UPI ID: <b>tej754898-1@okhdfcbank</b><br>Name: King Aman<br><span style="color:red;">Sahi Amount hi bhejo, warna fail hoga</span></div>
+  <div class="upi-box">UPI ID: <b>tej754898-1@okhdfcbank</b><br>Name: Aman<br><span style="color:red;">Sahi Amount hi bhejo, warna fail hoga</span></div>
   <input type="text" id="payName" placeholder="Student Name">
   <input type="tel" id="payMobile" placeholder="Mobile Number">
   <input type="text" id="utrInput" placeholder="UTR / Transaction ID daalo (12 digit)" maxlength="12">
@@ -195,15 +226,39 @@
     <p style="color:#333; font-size:15px;">Ab tumhare paise humare paas, aur tumhara dil humare paas! ❤️<br>Chinta mat karo, paise safe hai, bas wapas nahi milenge! 😜</p>
   </div>
   <p>Admission ke liye WhatsApp pe screenshot bhej dena.</p>
+  <button style="background:#25D366;" onclick="window.open('https://wa.me/918127615086?text=Hello%20Sir,%20Maine%20Payment%20Kar%20Diya%20Hai','_blank')">📱 WhatsApp Pe Screenshot Bhejo</button>
+  <button style="background:#333;" onclick="printForm()">🖨️ ADMISSION FORM PRINT KARO</button>
   <button onclick="logout()">Logout</button>
+</div>
+
+<!-- PRINT AREA -->
+<div id="printArea">
+  <h2>AMAN COMPUTER CENTER - BHATPAR RANI</h2>
+  <p style="text-align:center; color:#000;">Admission Form | Mob: 8127615086</p>
+  <img id="printPhoto" src="">
+  <table>
+    <tr><td><b>Student Name</b></td><td id="pName"></td></tr>
+    <tr><td><b>Father Name</b></td><td id="pFather"></td></tr>
+    <tr><td><b>Mobile</b></td><td id="pMobile"></td></tr>
+    <tr><td><b>Aadhar</b></td><td id="pAadhar"></td></tr>
+    <tr><td><b>DOB</b></td><td id="pDob"></td></tr>
+    <tr><td><b>Gender</b></td><td id="pGender"></td></tr>
+    <tr><td><b>Qualification</b></td><td id="pQuali"></td></tr>
+    <tr><td><b>Course</b></td><td id="pCourse"></td></tr>
+    <tr><td><b>Gaon</b></td><td id="pGaon"></td></tr>
+    <tr><td><b>Address</b></td><td id="pAddress"></td></tr>
+  </table>
+  <br><br>
+  <p>Student Sign: ______________ &nbsp;&nbsp;&nbsp;&nbsp; Centre Sign: ______________</p>
 </div>
 
 <script>
   let selectedCourse = "DCA Course";
   let orderId = "";
   let finalAmount = "";
+  let photoData = "";
   function makeNewOrder(){
-    orderId = "KA" + Date.now().toString().slice(-6);
+    orderId = "AM" + Date.now().toString().slice(-6);
     let uniquePaisa = Math.floor(Math.random()*90)+10;
     finalAmount = "5." + uniquePaisa;
   }
@@ -213,29 +268,55 @@
     document.getElementById('homePage').style.display='none';
     document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
     document.getElementById(id).classList.add('active');
+    window.scrollTo(0,0);
   }
   function showHome(){
     document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
     document.getElementById('homePage').style.display='block';
     window.scrollTo(0,0);
   }
+  function previewPhoto(input){
+    if(input.files && input.files[0]){
+      let reader = new FileReader();
+      reader.onload = function(e){ photoData = e.target.result; let p=document.getElementById('photoPreview'); p.src=photoData; p.style.display='block'; };
+      reader.readAsDataURL(input.files[0]);
+    }
+  }
   function sendToSheet(obj){
     fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(obj)});
   }
   function register(){
     let name=document.getElementById('regName').value.trim();
+    let father=document.getElementById('regFather').value.trim();
     let mobile=document.getElementById('regMobile').value.trim();
+    let aadhar=document.getElementById('regAadhar').value.trim();
+    let dob=document.getElementById('regDob').value;
+    let gender=document.getElementById('regGender').value;
+    let quali=document.getElementById('regQuali').value;
+    let course=document.getElementById('regCourse').value;
+    let gaon=document.getElementById('regGaon').value.trim();
+    let address=document.getElementById('regAddress').value.trim();
     let user=document.getElementById('regUser').value.trim();
     let pass=document.getElementById('regPass').value.trim();
-    if(name==""||user==""||pass==""){alert("Sab bhariye!");return;}
+    if(name==""||father==""||user==""||pass==""||gaon==""){alert("Star * wale sab bhariye!");return;}
     if(mobile.length!=10 || isNaN(mobile)){alert("Sahi 10 digit Mobile dalo!");return;}
     if(pass.length<4){alert("Password kam se kam 4 ka rakho!");return;}
     let used = JSON.parse(localStorage.getItem("usedMobiles") || "[]");
     if(used.includes(mobile)){ alert("Ye Mobile pehle se Register hai! Ek number se ek hi baar."); return; }
-    sendToSheet({type:"register", name:name, mobile:mobile, user:user, password:pass});
+    sendToSheet({type:"register", name:name, father:father, mobile:mobile, aadhar:aadhar, dob:dob, gender:gender, qualification:quali, course:course, gaon:gaon, address:address, user:user, password:pass});
     used.push(mobile); localStorage.setItem("usedMobiles", JSON.stringify(used));
     localStorage.setItem("user",user); localStorage.setItem("pass",pass); localStorage.setItem("name",name); localStorage.setItem("mobile",mobile);
+    localStorage.setItem("father",father); localStorage.setItem("aadhar",aadhar); localStorage.setItem("dob",dob); localStorage.setItem("gender",gender); localStorage.setItem("qualification",quali); localStorage.setItem("course",course); localStorage.setItem("gaon",gaon); localStorage.setItem("address",address); localStorage.setItem("photo",photoData);
     alert("Registration Ho Gaya! Ab Login Karo"); show('loginBox');
+  }
+  function sendWhatsApp(){
+    let name=document.getElementById('regName').value.trim();
+    let father=document.getElementById('regFather').value.trim();
+    let mobile=document.getElementById('regMobile').value.trim();
+    let course=document.getElementById('regCourse').value;
+    let gaon=document.getElementById('regGaon').value.trim();
+    let msg = "Hello Sir, Aman Computer Center Bhatpar Rani me Admission Lena Hai%0A%0AName: "+name+"%0AFather: "+father+"%0AMobile: "+mobile+"%0ACourse: "+course+"%0AGaon: "+gaon;
+    window.open("https://wa.me/918127615086?text="+msg, "_blank");
   }
   function login(){
     let user=document.getElementById('loginUser').value.trim();
@@ -274,6 +355,7 @@
   function selectCourse(el, name){
     document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected'));
     el.classList.add('selected'); selectedCourse=name;
+    localStorage.setItem("course", name);
   }
   function goPayment(){
     makeNewOrder();
@@ -308,6 +390,21 @@
     else if(st=="PENDING"){ alert("Abhi bhi PENDING hai. Sir ne abhi check nahi kiya. Thodi der baad fir check karo."); }
     else if(st=="REJECTED"){ alert("Ye UTR Galat Hai! Payment Reject Ho Gaya. Dobara sahi payment karo."); show('paymentBox'); }
     else { alert("Abhi record nahi mila. Thodi der ruko."); }
+  }
+  function printForm(){
+    document.getElementById('pName').innerText = localStorage.getItem("name") || document.getElementById('regName').value;
+    document.getElementById('pFather').innerText = localStorage.getItem("father") || document.getElementById('regFather').value;
+    document.getElementById('pMobile').innerText = localStorage.getItem("mobile") || document.getElementById('regMobile').value;
+    document.getElementById('pAadhar').innerText = localStorage.getItem("aadhar") || document.getElementById('regAadhar').value;
+    document.getElementById('pDob').innerText = localStorage.getItem("dob") || document.getElementById('regDob').value;
+    document.getElementById('pGender').innerText = localStorage.getItem("gender") || document.getElementById('regGender').value;
+    document.getElementById('pQuali').innerText = localStorage.getItem("qualification") || document.getElementById('regQuali').value;
+    document.getElementById('pCourse').innerText = localStorage.getItem("course") || document.getElementById('regCourse').value;
+    document.getElementById('pGaon').innerText = localStorage.getItem("gaon") || document.getElementById('regGaon').value;
+    document.getElementById('pAddress').innerText = localStorage.getItem("address") || document.getElementById('regAddress').value;
+    let ph = localStorage.getItem("photo") || photoData;
+    if(ph) document.getElementById('printPhoto').src = ph;
+    window.print();
   }
   function logout(){ show('loginBox'); }
 </script>
