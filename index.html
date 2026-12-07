@@ -73,7 +73,10 @@
 <div id="homePage">
   <div class="header">
     <div class="head-logo"><div class="head-circle">A</div><div><b>Aman</b><br><small>COMPUTER CENTRE</small></div></div>
-    <button class="login-btn" onclick="show('loginBox'); window.scrollTo(0,0);">➜ Login</button>
+    <div style="display:flex; gap:6px;">
+      <button class="login-btn" style="background:#333;" onclick="show('adminLoginBox'); window.scrollTo(0,0);">⚙️ Admin</button>
+      <button class="login-btn" onclick="show('loginBox'); window.scrollTo(0,0);">➜ Login</button>
+    </div>
   </div>
   <div class="hero">
     <h1>Your Trusted Neighbourhood <span>Computer Centre for All Digital Skills</span></h1>
@@ -104,7 +107,7 @@
   <div class="footer"><b>Aman Computer Centre</b><br>Seekho, Aage Badho, Safal Bano!<br>📍 Bhatpar Rani, Uttar Pradesh<br>📞 8127615086</div>
 </div>
 
-<!-- REGISTER - SAB ANIVARYA - NO USERNAME/PASSWORD -->
+<!-- REGISTER -->
 <div class="box" id="registerBox">
   <div class="logo-circle">A</div>
   <h2>Admission Form</h2>
@@ -146,7 +149,7 @@
   <span class="back" onclick="showHome()">← Home Pe Wapas Jao</span>
 </div>
 
-<!-- LOGIN - ENROLMENT + MOBILE SE -->
+<!-- LOGIN -->
 <div class="box" id="loginBox">
   <div class="logo-circle">A</div>
   <h2>Student Login</h2>
@@ -159,6 +162,36 @@
   <div class="link">Enrolment nahi hai? <span onclick="show('registerBox')">Register Karo</span></div>
   <span class="back" onclick="showHome()">← Home Pe Wapas Jao</span>
   <p style="font-size:12px; margin-top:10px;">Enrolment Number bhul gaye? Centre pe Mobile batake pata karo - 8127615086</p>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="box" id="adminLoginBox">
+  <div class="logo-circle">⚙️</div>
+  <h2>Admin Login</h2>
+  <p>Sirf Aman Sir ke liye</p>
+  <label>Admin Password *</label>
+  <input type="password" id="adminPass" placeholder="Admin Password dalo">
+  <button onclick="adminLogin()">ADMIN LOGIN</button>
+  <span class="back" onclick="showHome()">← Home Pe Wapas Jao</span>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="box" id="adminPanelBox">
+  <h2>🗑️ Admin Panel</h2>
+  <p>Yaha se kisi bhi student ka data delete karo</p>
+  <div style="background:#ffecec; padding:12px; border-radius:10px; margin-bottom:12px;">
+    <b>Total Registered (Is Laptop pe):</b> <span id="totalCount">0</span>
+  </div>
+  <label>Enrolment Number Daalo *</label>
+  <input type="text" id="delEnrol" placeholder="Jaise - AM2026-4821">
+  <button style="background:red;" onclick="deleteStudent()">🗑️ IS STUDENT KO DELETE KARO</button>
+  <hr style="margin:15px 0;">
+  <label>Mobile Number se Delete Karo</label>
+  <input type="tel" id="delMobile" placeholder="10 digit Mobile" maxlength="10">
+  <button style="background:#ff6b35;" onclick="deleteByMobile()">📱 MOBILE SE DELETE KARO</button>
+  <hr style="margin:15px 0;">
+  <button style="background:#333;" onclick="deleteAllData()">⚠️ SABKA DATA DELETE KARO</button>
+  <button style="background:#00aaff;" onclick="showHome()">← Home Pe Jao</button>
 </div>
 
 <!-- COURSE -->
@@ -199,7 +232,7 @@
   <button onclick="logout()">Logout</button>
 </div>
 
-<!-- SUCCESS - ENROLMENT NUMBER MILEGA -->
+<!-- SUCCESS -->
 <div class="box" id="successBox">
   <h2>✅ Payment Done!</h2>
   <p>Thank You! Tumhara admission ho gaya.</p>
@@ -334,7 +367,6 @@
     let quali=document.getElementById('regQuali').value;
     let used = JSON.parse(localStorage.getItem("usedMobiles") || "[]");
     if(used.includes(mobile)){ alert("Ye Mobile pehle se Register hai! Ek number se ek hi baar."); return; }
-    // Enrolment abhi bana do, par dikhega Payment Approve ke baad hi
     let enrol = makeEnrolment();
     sendToSheet({type:"register", enrolment:enrol, name:name, father:father, mother:mother, course:course, batch:batch, mobile:mobile, address:address, aadhar:aadhar, email:email, gender:gender, dob:dob, contact:contact, state:state, district:district, age:age, category:category, blood:blood, gaon:gaon, qualification:quali});
     used.push(mobile); localStorage.setItem("usedMobiles", JSON.stringify(used));
@@ -361,11 +393,9 @@
     let mob=document.getElementById('loginMobile').value.trim();
     if(enrol==""||mob==""){alert("Enrolment Number aur Mobile dono dalo!");return;}
     if(mob.length!=10){alert("Sahi 10 digit Mobile dalo!");return;}
-    // Pehle isi phone me check karo
     if(enrol==localStorage.getItem("enrolment") && mob==localStorage.getItem("mobile")){
       openCoursePage(); return;
     }
-    // Nahi to Sheet se check karo
     let old = document.getElementById('loginScript');
     if(old) old.remove();
     let s = document.createElement('script');
@@ -468,6 +498,50 @@
     window.print();
   }
   function logout(){ show('loginBox'); }
+
+  // ===== ADMIN PANEL =====
+  function adminLogin(){
+    let p = document.getElementById('adminPass').value.trim();
+    if(p == "aman123"){
+      document.getElementById('totalCount').innerText = JSON.parse(localStorage.getItem("usedMobiles") || "[]").length;
+      show('adminPanelBox');
+    } else {
+      alert("Galat Password! Sirf Aman Sir login kar sakte hai.");
+    }
+  }
+  function deleteStudent(){
+    let enrol = document.getElementById('delEnrol').value.trim().toUpperCase();
+    if(enrol == ""){ alert("Enrolment Number dalo pehle!"); return; }
+    if(!confirm("Pakka "+enrol+" ko DELETE karna hai? Ye wapas nahi aayega!")) return;
+    sendToSheet({type:"delete", enrolment:enrol});
+    if(localStorage.getItem("enrolment") == enrol){
+      localStorage.removeItem("enrolment");
+      localStorage.removeItem("name");
+      localStorage.removeItem("mobile");
+    }
+    alert("✅ "+enrol+" ko delete karne ka order Sheet ko bhej diya! 2 minute me Sheet se hat jayega. Ab wo dobara Register kar sakta hai.");
+    document.getElementById('delEnrol').value = "";
+  }
+  function deleteByMobile(){
+    let mob = document.getElementById('delMobile').value.trim();
+    if(mob.length != 10){ alert("Sahi 10 digit Mobile dalo!"); return; }
+    if(!confirm("Pakka Mobile "+mob+" wala delete karna hai?")) return;
+    sendToSheet({type:"delete", mobile:mob});
+    let used = JSON.parse(localStorage.getItem("usedMobiles") || "[]");
+    used = used.filter(m => m != mob);
+    localStorage.setItem("usedMobiles", JSON.stringify(used));
+    if(localStorage.getItem("mobile") == mob){ localStorage.clear(); }
+    alert("✅ Mobile "+mob+" delete kar diya! Ab ye number dobara Register kar sakta hai.");
+    document.getElementById('delMobile').value = "";
+  }
+  function deleteAllData(){
+    if(!confirm("⚠️ PAKKA SABKA DATA DELETE KARNA HAI? Sab student ka data hat jayega!")) return;
+    if(!confirm("Ek baar fir soch lo - SAB DELETE ho jayega!")) return;
+    sendToSheet({type:"deleteAll"});
+    localStorage.clear();
+    alert("✅ Sabka data delete karne ka order bhej diya!");
+    location.reload();
+  }
 </script>
 </body>
 </html>
