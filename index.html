@@ -39,14 +39,15 @@
   .course-card small{color:#666; font-size:12px;}
   .course-card span{color:green; font-weight:bold; font-size:14px;}
   .footer{background:#0a2a5e; color:white; text-align:center; padding:18px; font-size:13px; line-height:1.6;}
-  .box{background:white; width:360px; max-width:92%; padding:25px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); display:none; max-height:90vh; overflow-y:auto; margin:20px auto;}
+  .box{background:white; width:420px; max-width:95%; padding:25px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); display:none; max-height:90vh; overflow-y:auto; margin:20px auto;}
   .box.active{display:block;}
   .logo-circle{width:80px; height:80px; background:linear-gradient(135deg,#00aaff,#7b5cff); border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 10px auto; color:white; font-size:30px; font-weight:bold; overflow:hidden;}
-  .logo-circle img{width:100%; height:100%; object-fit:cover;}
   h2{margin-bottom:5px;}
   p{color:#666; font-size:14px; margin-bottom:12px;}
   input, select, textarea{width:100%; padding:12px; margin-bottom:12px; border:1px solid #ddd; border-radius:8px; font-size:14px; background:white;}
+  input.error, select.error{border:2px solid red; background:#ffecec;}
   label{font-size:13px; font-weight:bold; display:block; text-align:left; margin-bottom:4px; color:#333;}
+  label i{color:red;}
   button{width:100%; padding:12px; background:#00aaff; color:white; border:none; border-radius:8px; font-size:16px; font-weight:bold; cursor:pointer; margin-bottom:10px;}
   .course{border:2px solid #eee; border-radius:10px; padding:12px; margin-bottom:10px; text-align:left; cursor:pointer;}
   .course.selected{border-color:#00aaff; background:#eef8ff;}
@@ -56,6 +57,9 @@
   .link{font-size:14px; color:#555;} .link span{color:#00aaff; font-weight:bold; cursor:pointer;}
   .back{color:#666; font-size:13px; cursor:pointer; margin-top:5px; display:block;}
   #photoPreview{width:100px; height:100px; border-radius:50%; object-fit:cover; display:none; margin:0 auto 10px auto; border:3px solid #00aaff;}
+  .radio-row{display:flex; gap:10px; margin-bottom:12px; flex-wrap:wrap;}
+  .radio-row label{font-weight:normal; display:flex; align-items:center; gap:5px; background:#f5f7ff; padding:8px 10px; border-radius:8px;}
+  .radio-row input{width:auto; margin:0;}
   @media print{ body *{visibility:hidden;} #printArea, #printArea *{visibility:visible;} #printArea{position:absolute; left:0; top:0; width:100%; display:block !important;} }
   #printArea{display:none; background:white; padding:20px; color:#000; text-align:left;}
   #printArea h2{color:#1a3a8a; text-align:center;}
@@ -74,7 +78,6 @@
     </div>
     <button class="login-btn" onclick="show('loginBox'); window.scrollTo(0,0);">➜ Login</button>
   </div>
-
   <div class="hero">
     <h1>Your Trusted Neighbourhood <span>Computer Centre for All Digital Skills</span></h1>
     <p>Aman Computer Centre Bhatpar Rani aapko sikha raha hai Computer ki duniya - Basic se lekar Advance tak. Yahan sirf Course nahi, <b>Future</b> banta hai.</p>
@@ -83,13 +86,11 @@
       <button class="btn-log" onclick="show('loginBox'); window.scrollTo(0,0);">Login Karo</button>
     </div>
   </div>
-
   <div class="shayari">
     <h3>✨ Ek Shayari Aapke Naam ✨</h3>
     <p>"Computer seekh lo mere dost,<br>Ye waqt ki sabse badi zaroorat hai,<br><b>Jo aaj keyboard pe ungli chalana seekh gaya,</b><br>Kal duniya uske ishaaro pe chalegi."</p>
     <p style="margin-top:10px;">"Mehnat itni khamoshi se karo,<br>Ki safalta shor macha de,<br><b>Aman Centre me jo seekh gaya,</b><br>Uska future khud roshan ho jaye." ❤️</p>
   </div>
-
   <div class="section">
     <h3>🏫 Hamare <span>Centre Ke Baare Me</span></h3>
     <p>Aman Computer Centre Bhatpar Rani ka bharosemand centre hai. Yahan hum har student ko apne bache jaisa sikhate hai. Jisko computer ka <b>C</b> bhi nahi aata, wo bhi yahan se <b>Expert</b> banke nikalta hai.</p>
@@ -101,7 +102,6 @@
       <li>✅ Certificate + Job Guidance Free</li>
     </ul>
   </div>
-
   <div class="section">
     <h3>💻 Computer <span>Kyun Seekhna Zaroori Hai?</span></h3>
     <div class="feature"><b>🏛️</b><div><b>Sarkari Naukri ke liye</b><br>Har Sarkari Form, Exam, CCC me Computer manga jata hai.</div></div>
@@ -109,7 +109,6 @@
     <div class="feature"><b>💰</b><div><b>Apna Kaam ke liye</b><br>Photoshop, Tally seekh ke apni dukaan / CSC khol sakte ho.</div></div>
     <div class="feature"><b>🌍</b><div><b>Duniya se Judne ke liye</b><br>Internet, Email, Online Kaam - Sab Computer se hota hai.</div></div>
   </div>
-
   <div class="section">
     <h3>📚 Hamare <span>Popular Courses</span></h3>
     <div class="course-card"><div><b>💻 DCA Course</b><br><small>Basic + MS Office + Internet</small></div><span>Rs. 5</span></div>
@@ -119,49 +118,78 @@
     <button style="background:#ff6b35;" onclick="show('registerBox'); window.scrollTo(0,0);">ABHI ADMISSION LO - REGISTER KARO</button>
     <button style="background:#25D366;" onclick="window.open('https://wa.me/918127615086?text=Hello%20Sir,%20Aman%20Computer%20Center%20Bhatpar%20Rani%20me%20Admission%20lena%20hai','_blank')">📱 WhatsApp Pe Baat Karo - 8127615086</button>
   </div>
-
   <div class="footer">
-    <b>Aman Computer Centre</b><br>
-    Seekho, Aage Badho, Safal Bano!<br>
-    📍 Bhatpar Rani, Uttar Pradesh<br>
-    📞 8127615086<br>
-    ⚠️ Apna Login ID / Password kisi se share na karein.
+    <b>Aman Computer Centre</b><br>Seekho, Aage Badho, Safal Bano!<br>📍 Bhatpar Rani, Uttar Pradesh<br>📞 8127615086<br>⚠️ Apna Login ID / Password kisi se share na karein.
   </div>
 </div>
 
-<!-- REGISTER - FULL FORM -->
+<!-- REGISTER - FULL ADMISSION FORM - SAB ANIVARYA -->
 <div class="box" id="registerBox">
   <div class="logo-circle">A</div>
-  <h2>Registration Form</h2>
-  <p>Aman Computer Centre - Bhatpar Rani</p>
+  <h2>Admission Form</h2>
+  <p>Aman Computer Centre - Bhatpar Rani<br><span style="color:red; font-size:12px;">* Sabhi Column Bharna Anivarya Hai</span></p>
   <img id="photoPreview">
-  <label>Student Photo</label>
+  <label>Student Photo <i>*</i></label>
   <input type="file" id="regPhoto" accept="image/*" onchange="previewPhoto(this)">
-  <label>Full Name *</label>
-  <input type="text" id="regName" placeholder="Full Name">
-  <label>Father Name *</label>
+
+  <label>Student Name <i>*</i></label>
+  <input type="text" id="regName" placeholder="Student Name">
+  <label>Father Name <i>*</i></label>
   <input type="text" id="regFather" placeholder="Father Name">
-  <label>Mobile Number *</label>
-  <input type="tel" id="regMobile" placeholder="Mobile Number - 10 digit" maxlength="10">
-  <label>Aadhar Number</label>
-  <input type="tel" id="regAadhar" placeholder="Aadhar - 12 digit" maxlength="12">
-  <label>Date of Birth</label>
-  <input type="date" id="regDob">
-  <label>Gender</label>
-  <select id="regGender"><option value="">Gender Chuno</option><option>Male</option><option>Female</option><option>Other</option></select>
-  <label>Qualification</label>
-  <select id="regQuali"><option value="">Qualification Chuno</option><option>8th Pass</option><option>10th Pass</option><option>12th Pass</option><option>Graduate (BA/BSc/BCom)</option><option>Post Graduate</option><option>Other</option></select>
-  <label>Course Chuno *</label>
-  <select id="regCourse"><option>DCA Course</option><option>ADCA Course</option><option>Tally + GST Course</option><option>CCC Course</option><option>Typing Course</option><option>Photoshop Course</option></select>
-  <label>Gaon / Mohalla *</label>
-  <input type="text" id="regGaon" placeholder="Gaon / Mohalla - Bhatpar Rani">
-  <label>Full Address</label>
+  <label>Mother Name <i>*</i></label>
+  <input type="text" id="regMother" placeholder="Mother Name">
+
+  <label>Course Name <i>*</i></label>
+  <div class="radio-row">
+    <label><input type="radio" name="regCourseRadio" value="ADCA"> ADCA</label>
+    <label><input type="radio" name="regCourseRadio" value="DCA" checked> DCA</label>
+    <label><input type="radio" name="regCourseRadio" value="CCC"> CCC</label>
+    <label><input type="radio" name="regCourseRadio" value="BASIC"> BASIC</label>
+    <label><input type="radio" name="regCourseRadio" value="O LEVEL"> O LEVEL</label>
+    <label><input type="radio" name="regCourseRadio" value="TALLY ERP"> TALLY ERP</label>
+  </div>
+
+  <label>Batch Time <i>*</i></label>
+  <input type="time" id="regBatch">
+  <label>Mobile No. <i>*</i></label>
+  <input type="tel" id="regMobile" placeholder="Mobile - 10 digit" maxlength="10">
+  <label>Address <i>*</i></label>
   <textarea id="regAddress" rows="2" placeholder="Full Address"></textarea>
-  <label>Create Username *</label>
+  <label>Aadhar No. <i>*</i></label>
+  <input type="tel" id="regAadhar" placeholder="Aadhar - 12 digit" maxlength="12">
+  <label>Email Address <i>*</i></label>
+  <input type="email" id="regEmail" placeholder="Email Address">
+
+  <label>Gender <i>*</i></label>
+  <div class="radio-row">
+    <label><input type="radio" name="regGenderRadio" value="Male" checked> Male</label>
+    <label><input type="radio" name="regGenderRadio" value="Female"> Female</label>
+  </div>
+
+  <label>Date Of Birth <i>*</i></label>
+  <input type="date" id="regDob">
+  <label>Contact No. <i>*</i></label>
+  <input type="tel" id="regContact" placeholder="Contact No. - 10 digit" maxlength="10">
+  <label>State <i>*</i></label>
+  <select id="regState"><option value="">Select State</option><option>Uttar Pradesh</option><option>Bihar</option><option>Delhi</option><option>Madhya Pradesh</option><option>Other</option></select>
+  <label>District <i>*</i></label>
+  <select id="regDistrict"><option value="">Select District</option><option>Deoria</option><option>Gorakhpur</option><option>Kushinagar</option><option>Ballia</option><option>Other</option></select>
+  <label>Age <i>*</i></label>
+  <input type="number" id="regAge" placeholder="Age">
+  <label>Category <i>*</i></label>
+  <select id="regCategory"><option value="">Select Category</option><option>GENERAL</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option></select>
+  <label>Blood Group <i>*</i></label>
+  <select id="regBlood"><option value="">Select Blood Group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
+  <label>Gaon / Mohalla <i>*</i></label>
+  <input type="text" id="regGaon" placeholder="Gaon / Mohalla - Bhatpar Rani">
+  <label>Qualification <i>*</i></label>
+  <select id="regQuali"><option value="">Qualification Chuno</option><option>8th Pass</option><option>10th Pass</option><option>12th Pass</option><option>Graduate (BA/BSc/BCom)</option><option>Post Graduate</option><option>Other</option></select>
+  <label>Create Username <i>*</i></label>
   <input type="text" id="regUser" placeholder="Create Username">
-  <label>Create Password *</label>
+  <label>Create Password <i>*</i></label>
   <input type="password" id="regPass" placeholder="Create Password">
-  <button onclick="register()">REGISTER</button>
+
+  <button onclick="register()">REGISTER - AAGE BADHO</button>
   <button style="background:#25D366;" onclick="sendWhatsApp()">📱 WhatsApp Pe Admission Bhejo</button>
   <div class="link">Pehle se account hai? <span onclick="show('loginBox')">Login Karo</span></div>
   <span class="back" onclick="showHome()">← Home Pe Wapas Jao</span>
@@ -231,7 +259,7 @@
   <button onclick="logout()">Logout</button>
 </div>
 
-<!-- PRINT AREA -->
+<!-- PRINT AREA - FULL FORM -->
 <div id="printArea">
   <h2>AMAN COMPUTER CENTER - BHATPAR RANI</h2>
   <p style="text-align:center; color:#000;">Admission Form | Mob: 8127615086</p>
@@ -239,17 +267,28 @@
   <table>
     <tr><td><b>Student Name</b></td><td id="pName"></td></tr>
     <tr><td><b>Father Name</b></td><td id="pFather"></td></tr>
-    <tr><td><b>Mobile</b></td><td id="pMobile"></td></tr>
-    <tr><td><b>Aadhar</b></td><td id="pAadhar"></td></tr>
-    <tr><td><b>DOB</b></td><td id="pDob"></td></tr>
-    <tr><td><b>Gender</b></td><td id="pGender"></td></tr>
-    <tr><td><b>Qualification</b></td><td id="pQuali"></td></tr>
-    <tr><td><b>Course</b></td><td id="pCourse"></td></tr>
-    <tr><td><b>Gaon</b></td><td id="pGaon"></td></tr>
+    <tr><td><b>Mother Name</b></td><td id="pMother"></td></tr>
+    <tr><td><b>Course Name</b></td><td id="pCourse"></td></tr>
+    <tr><td><b>Batch Time</b></td><td id="pBatch"></td></tr>
+    <tr><td><b>Mobile No.</b></td><td id="pMobile"></td></tr>
     <tr><td><b>Address</b></td><td id="pAddress"></td></tr>
+    <tr><td><b>Aadhar No.</b></td><td id="pAadhar"></td></tr>
+    <tr><td><b>Email</b></td><td id="pEmail"></td></tr>
+    <tr><td><b>Gender</b></td><td id="pGender"></td></tr>
+    <tr><td><b>Date Of Birth</b></td><td id="pDob"></td></tr>
+    <tr><td><b>Contact No.</b></td><td id="pContact"></td></tr>
+    <tr><td><b>State</b></td><td id="pState"></td></tr>
+    <tr><td><b>District</b></td><td id="pDistrict"></td></tr>
+    <tr><td><b>Age</b></td><td id="pAge"></td></tr>
+    <tr><td><b>Category</b></td><td id="pCategory"></td></tr>
+    <tr><td><b>Blood Group</b></td><td id="pBlood"></td></tr>
+    <tr><td><b>Gaon / Mohalla</b></td><td id="pGaon"></td></tr>
+    <tr><td><b>Qualification</b></td><td id="pQuali"></td></tr>
+    <tr><td><b>Username</b></td><td id="pUser"></td></tr>
   </table>
   <br><br>
   <p>Student Sign: ______________ &nbsp;&nbsp;&nbsp;&nbsp; Centre Sign: ______________</p>
+  <p>Date: ______________</p>
 </div>
 
 <script>
@@ -285,35 +324,90 @@
   function sendToSheet(obj){
     fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(obj)});
   }
+  function getRadio(name){
+    let el=document.querySelector('input[name="'+name+'"]:checked');
+    return el?el.value:"";
+  }
+  function checkRequired(){
+    let fields = [
+      ['regName','Student Name'],
+      ['regFather','Father Name'],
+      ['regMother','Mother Name'],
+      ['regBatch','Batch Time'],
+      ['regMobile','Mobile No.'],
+      ['regAddress','Address'],
+      ['regAadhar','Aadhar No.'],
+      ['regEmail','Email'],
+      ['regDob','Date Of Birth'],
+      ['regContact','Contact No.'],
+      ['regState','State'],
+      ['regDistrict','District'],
+      ['regAge','Age'],
+      ['regCategory','Category'],
+      ['regBlood','Blood Group'],
+      ['regGaon','Gaon / Mohalla'],
+      ['regQuali','Qualification'],
+      ['regUser','Username'],
+      ['regPass','Password']
+    ];
+    for(let f of fields){
+      let el=document.getElementById(f[0]);
+      el.classList.remove('error');
+      if(!el.value.trim()){
+        el.classList.add('error');
+        alert("⚠️ "+f[1]+" bharna ANIVARYA hai! Khali mat chhodo.");
+        el.focus();
+        return false;
+      }
+    }
+    if(!photoData){ alert("⚠️ Student Photo lagana ANIVARYA hai!"); return false; }
+    if(document.getElementById('regMobile').value.trim().length!=10 || isNaN(document.getElementById('regMobile').value.trim())){ alert("Sahi 10 digit Mobile dalo!"); return false; }
+    if(document.getElementById('regContact').value.trim().length!=10 || isNaN(document.getElementById('regContact').value.trim())){ alert("Sahi 10 digit Contact No. dalo!"); return false; }
+    if(document.getElementById('regAadhar').value.trim().length!=12 || isNaN(document.getElementById('regAadhar').value.trim())){ alert("Sahi 12 digit Aadhar dalo!"); return false; }
+    if(document.getElementById('regPass').value.trim().length<4){ alert("Password kam se kam 4 ka rakho!"); return false; }
+    if(!document.getElementById('regEmail').value.includes('@')){ alert("Sahi Email dalo!"); return false; }
+    return true;
+  }
   function register(){
+    if(!checkRequired()) return;
     let name=document.getElementById('regName').value.trim();
     let father=document.getElementById('regFather').value.trim();
+    let mother=document.getElementById('regMother').value.trim();
+    let course=getRadio('regCourseRadio');
+    let batch=document.getElementById('regBatch').value;
     let mobile=document.getElementById('regMobile').value.trim();
-    let aadhar=document.getElementById('regAadhar').value.trim();
-    let dob=document.getElementById('regDob').value;
-    let gender=document.getElementById('regGender').value;
-    let quali=document.getElementById('regQuali').value;
-    let course=document.getElementById('regCourse').value;
-    let gaon=document.getElementById('regGaon').value.trim();
     let address=document.getElementById('regAddress').value.trim();
+    let aadhar=document.getElementById('regAadhar').value.trim();
+    let email=document.getElementById('regEmail').value.trim();
+    let gender=getRadio('regGenderRadio');
+    let dob=document.getElementById('regDob').value;
+    let contact=document.getElementById('regContact').value.trim();
+    let state=document.getElementById('regState').value;
+    let district=document.getElementById('regDistrict').value;
+    let age=document.getElementById('regAge').value.trim();
+    let category=document.getElementById('regCategory').value;
+    let blood=document.getElementById('regBlood').value;
+    let gaon=document.getElementById('regGaon').value.trim();
+    let quali=document.getElementById('regQuali').value;
     let user=document.getElementById('regUser').value.trim();
     let pass=document.getElementById('regPass').value.trim();
-    if(name==""||father==""||user==""||pass==""||gaon==""){alert("Star * wale sab bhariye!");return;}
-    if(mobile.length!=10 || isNaN(mobile)){alert("Sahi 10 digit Mobile dalo!");return;}
-    if(pass.length<4){alert("Password kam se kam 4 ka rakho!");return;}
     let used = JSON.parse(localStorage.getItem("usedMobiles") || "[]");
     if(used.includes(mobile)){ alert("Ye Mobile pehle se Register hai! Ek number se ek hi baar."); return; }
-    sendToSheet({type:"register", name:name, father:father, mobile:mobile, aadhar:aadhar, dob:dob, gender:gender, qualification:quali, course:course, gaon:gaon, address:address, user:user, password:pass});
+    sendToSheet({type:"register", name:name, father:father, mother:mother, course:course, batch:batch, mobile:mobile, address:address, aadhar:aadhar, email:email, gender:gender, dob:dob, contact:contact, state:state, district:district, age:age, category:category, blood:blood, gaon:gaon, qualification:quali, user:user, password:pass});
     used.push(mobile); localStorage.setItem("usedMobiles", JSON.stringify(used));
     localStorage.setItem("user",user); localStorage.setItem("pass",pass); localStorage.setItem("name",name); localStorage.setItem("mobile",mobile);
-    localStorage.setItem("father",father); localStorage.setItem("aadhar",aadhar); localStorage.setItem("dob",dob); localStorage.setItem("gender",gender); localStorage.setItem("qualification",quali); localStorage.setItem("course",course); localStorage.setItem("gaon",gaon); localStorage.setItem("address",address); localStorage.setItem("photo",photoData);
+    localStorage.setItem("father",father); localStorage.setItem("mother",mother); localStorage.setItem("course",course); localStorage.setItem("batch",batch);
+    localStorage.setItem("address",address); localStorage.setItem("aadhar",aadhar); localStorage.setItem("email",email); localStorage.setItem("gender",gender);
+    localStorage.setItem("dob",dob); localStorage.setItem("contact",contact); localStorage.setItem("state",state); localStorage.setItem("district",district);
+    localStorage.setItem("age",age); localStorage.setItem("category",category); localStorage.setItem("blood",blood); localStorage.setItem("gaon",gaon);
+    localStorage.setItem("qualification",quali); localStorage.setItem("photo",photoData);
     alert("Registration Ho Gaya! Ab Login Karo"); show('loginBox');
   }
   function sendWhatsApp(){
     let name=document.getElementById('regName').value.trim();
     let father=document.getElementById('regFather').value.trim();
     let mobile=document.getElementById('regMobile').value.trim();
-    let course=document.getElementById('regCourse').value;
+    let course=getRadio('regCourseRadio');
     let gaon=document.getElementById('regGaon').value.trim();
     let msg = "Hello Sir, Aman Computer Center Bhatpar Rani me Admission Lena Hai%0A%0AName: "+name+"%0AFather: "+father+"%0AMobile: "+mobile+"%0ACourse: "+course+"%0AGaon: "+gaon;
     window.open("https://wa.me/918127615086?text="+msg, "_blank");
@@ -392,16 +486,26 @@
     else { alert("Abhi record nahi mila. Thodi der ruko."); }
   }
   function printForm(){
-    document.getElementById('pName').innerText = localStorage.getItem("name") || document.getElementById('regName').value;
-    document.getElementById('pFather').innerText = localStorage.getItem("father") || document.getElementById('regFather').value;
-    document.getElementById('pMobile').innerText = localStorage.getItem("mobile") || document.getElementById('regMobile').value;
-    document.getElementById('pAadhar').innerText = localStorage.getItem("aadhar") || document.getElementById('regAadhar').value;
-    document.getElementById('pDob').innerText = localStorage.getItem("dob") || document.getElementById('regDob').value;
-    document.getElementById('pGender').innerText = localStorage.getItem("gender") || document.getElementById('regGender').value;
-    document.getElementById('pQuali').innerText = localStorage.getItem("qualification") || document.getElementById('regQuali').value;
-    document.getElementById('pCourse').innerText = localStorage.getItem("course") || document.getElementById('regCourse').value;
-    document.getElementById('pGaon').innerText = localStorage.getItem("gaon") || document.getElementById('regGaon').value;
-    document.getElementById('pAddress').innerText = localStorage.getItem("address") || document.getElementById('regAddress').value;
+    document.getElementById('pName').innerText = localStorage.getItem("name") || "";
+    document.getElementById('pFather').innerText = localStorage.getItem("father") || "";
+    document.getElementById('pMother').innerText = localStorage.getItem("mother") || "";
+    document.getElementById('pCourse').innerText = localStorage.getItem("course") || "";
+    document.getElementById('pBatch').innerText = localStorage.getItem("batch") || "";
+    document.getElementById('pMobile').innerText = localStorage.getItem("mobile") || "";
+    document.getElementById('pAddress').innerText = localStorage.getItem("address") || "";
+    document.getElementById('pAadhar').innerText = localStorage.getItem("aadhar") || "";
+    document.getElementById('pEmail').innerText = localStorage.getItem("email") || "";
+    document.getElementById('pGender').innerText = localStorage.getItem("gender") || "";
+    document.getElementById('pDob').innerText = localStorage.getItem("dob") || "";
+    document.getElementById('pContact').innerText = localStorage.getItem("contact") || "";
+    document.getElementById('pState').innerText = localStorage.getItem("state") || "";
+    document.getElementById('pDistrict').innerText = localStorage.getItem("district") || "";
+    document.getElementById('pAge').innerText = localStorage.getItem("age") || "";
+    document.getElementById('pCategory').innerText = localStorage.getItem("category") || "";
+    document.getElementById('pBlood').innerText = localStorage.getItem("blood") || "";
+    document.getElementById('pGaon').innerText = localStorage.getItem("gaon") || "";
+    document.getElementById('pQuali').innerText = localStorage.getItem("qualification") || "";
+    document.getElementById('pUser').innerText = localStorage.getItem("user") || "";
     let ph = localStorage.getItem("photo") || photoData;
     if(ph) document.getElementById('printPhoto').src = ph;
     window.print();
