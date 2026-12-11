@@ -70,7 +70,7 @@
   .student-card{background:#f8f9ff; border:2px solid #e0e6ff; border-radius:12px; padding:14px; margin-bottom:12px; text-align:left;}
   .student-card b{font-size:15px; color:#1a3a8a;}
   .student-card table{width:100%; font-size:13px; border-collapse:collapse; margin-top:8px;}
-  .student-card td{padding:4px 6px; border-bottom:1px solid #eee; color:#333;}
+  .student-card td{padding:4px 6px; border-bottom:1px solid #eee; color:#333; word-break:break-all;}
   .student-card td:first-child{font-weight:bold; width:38%; color:#555;}
   @media print{ body *{visibility:hidden;} #printArea, #printArea *{visibility:visible;} #printArea{position:absolute; left:0; top:0; width:100%; display:block !important;} }
   #printArea{display:none; background:white; padding:20px; color:#000; text-align:left;}
@@ -186,10 +186,10 @@
   <span class="back" onclick="goBack()">← Peeche Jao</span>
 </div>
 
-<!-- ADMIN PANEL -->
+<!-- ADMIN PANEL - FULL DETAIL -->
 <div class="box wide" id="adminPanelBox">
-  <h2>👨‍🏫 Admin Panel - Sab Student Ka Full Detail</h2>
-  <p>Yaha sab student ka pura detail dikhega <br><small style="color:#c00;">🔒 Secure Mode: Aadhar / Mobile pura nahi dikhega, sirf last digit dikhega</small></p>
+  <h2>👨‍🏫 Admin Panel - Sab Student Ka FULL Detail</h2>
+  <p>Admin ko student ka pura detail dikhega - Aadhar, Mobile sab pura</p>
   <div style="background:#eef4ff; padding:12px; border-radius:10px; margin-bottom:12px;">
     <b>Total Students:</b> <span id="totalCount">0</span>
     <button style="background:#00aaff; margin-top:8px;" onclick="loadAllStudents()">🔄 REFRESH - DOBARA LOAD KARO</button>
@@ -310,16 +310,6 @@
   let isPopping = false;
 
   // ===== SECURE + MOBILE BACK FIX =====
-  function maskAadhar(a){
-    a = String(a||"");
-    if(a.length < 4) return "****";
-    return "XXXX-XXXX-" + a.slice(-4);
-  }
-  function maskMobile(m){
-    m = String(m||"");
-    if(m.length < 4) return "****";
-    return m.slice(0,2) + "******" + m.slice(-2);
-  }
   function checkAdminLock(){
     let lockUntil = parseInt(localStorage.getItem("adminLockUntil") || "0");
     if(Date.now() < lockUntil){
@@ -344,8 +334,6 @@
     document.getElementById('adminPass').value="";
     showHome();
   }
-  // --- MOBILE BACK BUTTON FIX ---
-  // Har page ko browser history me daal dete hai, taaki mobile Back dabane pe Google pe na jaye
   function showPageOnly(id){
     document.getElementById('homePage').style.display='none';
     document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
@@ -356,7 +344,6 @@
     }
     window.scrollTo(0,0);
   }
-  // Jab mobile ka Back dabega to ye chalega
   window.addEventListener('popstate', function(e){
     isPopping = true;
     if(pageHistory.length > 1){
@@ -365,11 +352,9 @@
       showPageOnly(prev);
     } else {
       showPageOnly("homePage");
-      // Home pe hai to ab ek aur Back dabane pe browser se bahar jayega, wo sahi hai
     }
     setTimeout(function(){ isPopping = false; }, 100);
   });
-  // Shuru me Home ko history me daal do
   if(window.history && window.history.state === null){
     history.replaceState({page:"homePage"}, "", location.href);
   }
@@ -389,7 +374,6 @@
   function show(id){
     showPageOnly(id);
     if(pageHistory[pageHistory.length-1] !== id){ pageHistory.push(id); }
-    // Mobile Back ke liye browser history me bhi push karo
     if(!isPopping){
       try{ history.pushState({page:id}, "", "#"+id); }catch(e){}
     }
@@ -402,9 +386,7 @@
     }
   }
   function goBack(){
-    // Peeche Jao button dabane pe - browser ka Back jaisa hi kaam karega
     if(pageHistory.length > 1){
-      // history.back() se popstate chalega aur page peeche jayega
       history.back();
     } else {
       showHome();
@@ -588,7 +570,7 @@
   }
   function logout(){ show('loginBox'); }
 
-  // ===== ADMIN - SECURE =====
+  // ===== ADMIN - FULL DETAIL =====
   function adminLogin(){
     if(checkAdminLock()) return;
     let p = document.getElementById('adminPass').value.trim();
@@ -654,10 +636,10 @@
       + '<tr><td>Mother Name</td><td>'+(st.mother||"-")+'</td></tr>'
       + '<tr><td>Course</td><td>'+(st.course||"-")+'</td></tr>'
       + '<tr><td>Batch Time</td><td>'+(st.batch||"-")+'</td></tr>'
-      + '<tr><td>Mobile</td><td>'+maskMobile(st.mobile)+'</td></tr>'
-      + '<tr><td>Contact No.</td><td>'+maskMobile(st.contact)+'</td></tr>'
+      + '<tr><td>Mobile</td><td>'+(st.mobile||"-")+'</td></tr>'
+      + '<tr><td>Contact No.</td><td>'+(st.contact||"-")+'</td></tr>'
       + '<tr><td>Address</td><td>'+(st.address||"-")+'</td></tr>'
-      + '<tr><td>Aadhar</td><td>'+maskAadhar(st.aadhar)+'</td></tr>'
+      + '<tr><td>Aadhar</td><td>'+(st.aadhar||"-")+'</td></tr>'
       + '<tr><td>Email</td><td>'+(st.email||"-")+'</td></tr>'
       + '<tr><td>Gender</td><td>'+(st.gender||"-")+'</td></tr>'
       + '<tr><td>DOB</td><td>'+(st.dob||"-")+'</td></tr>'
