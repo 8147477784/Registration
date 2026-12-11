@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="google-site-verification" content="qOJyW-UMwAoryEeeASs3MeAeLG-Ux3g0uKl5kMvPOSQ" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' https:; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' https: data:[STRIPPED]
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
 <title>Shanvi Computer Center - Registration | Bhatpar Rani</title>
 <meta name="description" content="Shanvi Computer Center Bhatpar Rani - DCA, ADCA, Tally, CCC, Typing Course. Admission, Registration aur Computer Classes ke liye best centre in Bhatpar Rani, Deoria.">
 <meta name="keywords" content="Shanvi Computer Center, Shanvi Computer Centre Bhatpar Rani, Shanvi Computer Center Bhatpar Rani, Computer Center Bhatpar Rani">
@@ -136,20 +139,20 @@
     <label><input type="radio" name="regCourseRadio" value="TALLY ERP"> TALLY ERP</label>
   </div>
   <label>Batch Time <i>*</i></label><input type="time" id="regBatch">
-  <label>Mobile No. <i>*</i></label><input type="tel" id="regMobile" placeholder="Mobile - 10 digit" maxlength="10">
-  <label>Address <i>*</i></label><textarea id="regAddress" rows="2" placeholder="Full Address"></textarea>
-  <label>Aadhar No. <i>*</i></label><input type="tel" id="regAadhar" placeholder="Aadhar - 12 digit" maxlength="12">
-  <label>Email Address <i>*</i></label><input type="email" id="regEmail" placeholder="Email Address">
+  <label>Mobile No. <i>*</i></label><input type="tel" id="regMobile" placeholder="Mobile - 10 digit" maxlength="10" autocomplete="off">
+  <label>Address <i>*</i></label><textarea id="regAddress" rows="2" placeholder="Full Address" autocomplete="off"></textarea>
+  <label>Aadhar No. <i>*</i></label><input type="tel" id="regAadhar" placeholder="Aadhar - 12 digit" maxlength="12" autocomplete="off">
+  <label>Email Address <i>*</i></label><input type="email" id="regEmail" placeholder="Email Address" autocomplete="off">
   <label>Gender <i>*</i></label>
   <div class="radio-row"><label><input type="radio" name="regGenderRadio" value="Male" checked> Male</label><label><input type="radio" name="regGenderRadio" value="Female"> Female</label></div>
-  <label>Date Of Birth <i>*</i></label><input type="date" id="regDob">
-  <label>Contact No. <i>*</i></label><input type="tel" id="regContact" placeholder="Contact No. - 10 digit" maxlength="10">
+  <label>Date Of Birth <i>*</i></label><input type="date" id="regDob" autocomplete="off">
+  <label>Contact No. <i>*</i></label><input type="tel" id="regContact" placeholder="Contact No. - 10 digit" maxlength="10" autocomplete="off">
   <label>State <i>*</i></label><select id="regState"><option value="">Select State</option><option>Uttar Pradesh</option><option>Bihar</option><option>Delhi</option><option>Madhya Pradesh</option><option>Other</option></select>
   <label>District <i>*</i></label><select id="regDistrict"><option value="">Select District</option><option>Deoria</option><option>Gorakhpur</option><option>Kushinagar</option><option>Ballia</option><option>Other</option></select>
-  <label>Age <i>*</i></label><input type="number" id="regAge" placeholder="Age">
+  <label>Age <i>*</i></label><input type="number" id="regAge" placeholder="Age" autocomplete="off">
   <label>Category <i>*</i></label><select id="regCategory"><option value="">Select Category</option><option>GENERAL</option><option>OBC</option><option>SC</option><option>ST</option><option>EWS</option></select>
   <label>Blood Group <i>*</i></label><select id="regBlood"><option value="">Select Blood Group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option></select>
-  <label>Gaon / Mohalla <i>*</i></label><input type="text" id="regGaon" placeholder="Gaon / Mohalla - Bhatpar Rani">
+  <label>Gaon / Mohalla <i>*</i></label><input type="text" id="regGaon" placeholder="Gaon / Mohalla - Bhatpar Rani" autocomplete="off">
   <label>Qualification <i>*</i></label><select id="regQuali"><option value="">Qualification Chuno</option><option>8th Pass</option><option>10th Pass</option><option>12th Pass</option><option>Graduate (BA/BSc/BCom)</option><option>Post Graduate</option><option>Other</option></select>
   <button onclick="register()">REGISTER - AAGE BADHO</button>
   <div class="link">Pehle se Enrolment hai? <span onclick="show('loginBox')">Login Karo</span></div>
@@ -162,9 +165,9 @@
   <h2>Student Login</h2>
   <p>Payment ke baad mila <b>Enrolment Number</b> se Login Karo</p>
   <label>Enrolment Number *</label>
-  <input type="text" id="loginEnrol" placeholder="Jaise - SH2026-4821">
+  <input type="text" id="loginEnrol" placeholder="Jaise - SH2026-4821" autocomplete="off">
   <label>Mobile Number *</label>
-  <input type="tel" id="loginMobile" placeholder="Register wala Mobile - 10 digit" maxlength="10">
+  <input type="tel" id="loginMobile" placeholder="Register wala Mobile - 10 digit" maxlength="10" autocomplete="off">
   <button onclick="login()">LOGIN</button>
   <div class="link">Enrolment nahi hai? <span onclick="show('registerBox')">Register Karo</span></div>
   <span class="back" onclick="goBack()">← Peeche Jao</span>
@@ -176,31 +179,33 @@
   <div class="logo-circle">⚙️</div>
   <h2>Admin Login</h2>
   <p>Sirf Shanvi Sir ke liye</p>
+  <p id="adminLockMsg" style="color:red; font-weight:bold; display:none;"></p>
   <label>Admin Password *</label>
-  <input type="password" id="adminPass" placeholder="Admin Password dalo">
+  <input type="password" id="adminPass" placeholder="Admin Password dalo" autocomplete="off">
   <button onclick="adminLogin()">ADMIN LOGIN</button>
   <span class="back" onclick="goBack()">← Peeche Jao</span>
 </div>
 
-<!-- ADMIN PANEL - FULL DETAIL -->
+<!-- ADMIN PANEL -->
 <div class="box wide" id="adminPanelBox">
   <h2>👨‍🏫 Admin Panel - Sab Student Ka Full Detail</h2>
-  <p>Yaha sab student ka pura detail dikhega</p>
+  <p>Yaha sab student ka pura detail dikhega <br><small style="color:#c00;">🔒 Secure Mode: Aadhar / Mobile pura nahi dikhega, sirf last digit dikhega</small></p>
   <div style="background:#eef4ff; padding:12px; border-radius:10px; margin-bottom:12px;">
     <b>Total Students:</b> <span id="totalCount">0</span>
     <button style="background:#00aaff; margin-top:8px;" onclick="loadAllStudents()">🔄 REFRESH - DOBARA LOAD KARO</button>
+    <button style="background:#333; margin-top:8px;" onclick="adminLogout()">🔒 ADMIN LOGOUT</button>
   </div>
-  <input type="text" id="adminSearch" placeholder="🔍 Naam / Mobile / Enrolment se Search Karo..." oninput="filterStudents()">
+  <input type="text" id="adminSearch" placeholder="🔍 Naam / Mobile / Enrolment se Search Karo..." oninput="filterStudents()" autocomplete="off">
   <div id="studentList" style="text-align:left;">
     <p style="text-align:center;">Loading... Please wait</p>
   </div>
   <hr style="margin:15px 0;">
   <h3 style="color:#c00;">🗑️ Delete Section</h3>
   <label>Enrolment Number Daalo *</label>
-  <input type="text" id="delEnrol" placeholder="Jaise - SH2026-4821">
+  <input type="text" id="delEnrol" placeholder="Jaise - SH2026-4821" autocomplete="off">
   <button style="background:red;" onclick="deleteStudent()">🗑️ IS STUDENT KO DELETE KARO</button>
   <label>Mobile Number se Delete Karo</label>
-  <input type="tel" id="delMobile" placeholder="10 digit Mobile" maxlength="10">
+  <input type="tel" id="delMobile" placeholder="10 digit Mobile" maxlength="10" autocomplete="off">
   <button style="background:#ff6b35;" onclick="deleteByMobile()">📱 MOBILE SE DELETE KARO</button>
   <hr style="margin:15px 0;">
   <button style="background:#333;" onclick="deleteAllData()">⚠️ SABKA DATA DELETE KARO</button>
@@ -229,9 +234,9 @@
   <p><b>QR Scan Karke Pay Karo - <span id="orderShow"></span></b></p>
   <img src="https://i.ibb.co/SXSwSGKH/Whats-App-Image-2026-12-04-at-1-31-27-PM.jpg" style="width:100%; border-radius:15px;">
   <div class="upi-box">UPI ID: <b>tej754898-1@okhdfcbank</b><br>Name: Aman<br><span style="color:red;">Sahi Amount hi bhejo, warna fail hoga</span></div>
-  <input type="text" id="payName" placeholder="Student Name">
-  <input type="tel" id="payMobile" placeholder="Mobile Number">
-  <input type="text" id="utrInput" placeholder="UTR / Transaction ID daalo (12 digit)" maxlength="12">
+  <input type="text" id="payName" placeholder="Student Name" autocomplete="off">
+  <input type="tel" id="payMobile" placeholder="Mobile Number" autocomplete="off">
+  <input type="text" id="utrInput" placeholder="UTR / Transaction ID daalo (12 digit)" maxlength="12" autocomplete="off">
   <button onclick="submitUTR()">MAINE PAY KAR DIYA - SUBMIT</button>
   <div class="link"><span onclick="goBack()">← Peeche Jao</span></div>
 </div>
@@ -302,6 +307,73 @@
   let photoData = "";
   let pageHistory = ["homePage"];
   let allStudents = [];
+  let isPopping = false;
+
+  // ===== SECURE + MOBILE BACK FIX =====
+  function maskAadhar(a){
+    a = String(a||"");
+    if(a.length < 4) return "****";
+    return "XXXX-XXXX-" + a.slice(-4);
+  }
+  function maskMobile(m){
+    m = String(m||"");
+    if(m.length < 4) return "****";
+    return m.slice(0,2) + "******" + m.slice(-2);
+  }
+  function checkAdminLock(){
+    let lockUntil = parseInt(localStorage.getItem("adminLockUntil") || "0");
+    if(Date.now() < lockUntil){
+      let mins = Math.ceil((lockUntil - Date.now())/60000);
+      let el = document.getElementById('adminLockMsg');
+      if(el){ el.style.display='block'; el.innerText = "🔒 Admin 5 minute ke liye lock hai. "+mins+" minute baad try karo."; }
+      return true;
+    }
+    return false;
+  }
+  function startAdminSession(){
+    localStorage.setItem("adminLoginTime", Date.now().toString());
+    setTimeout(function(){
+      if(document.getElementById('adminPanelBox').classList.contains('active')){
+        alert("🔒 10 minute ho gaye, security ke liye Admin auto logout ho gaya.");
+        adminLogout();
+      }
+    }, 10*60*1000);
+  }
+  function adminLogout(){
+    localStorage.removeItem("adminLoginTime");
+    document.getElementById('adminPass').value="";
+    showHome();
+  }
+  // --- MOBILE BACK BUTTON FIX ---
+  // Har page ko browser history me daal dete hai, taaki mobile Back dabane pe Google pe na jaye
+  function showPageOnly(id){
+    document.getElementById('homePage').style.display='none';
+    document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
+    if(id === "homePage"){
+      document.getElementById('homePage').style.display='block';
+    } else {
+      document.getElementById(id).classList.add('active');
+    }
+    window.scrollTo(0,0);
+  }
+  // Jab mobile ka Back dabega to ye chalega
+  window.addEventListener('popstate', function(e){
+    isPopping = true;
+    if(pageHistory.length > 1){
+      pageHistory.pop();
+      let prev = pageHistory[pageHistory.length-1];
+      showPageOnly(prev);
+    } else {
+      showPageOnly("homePage");
+      // Home pe hai to ab ek aur Back dabane pe browser se bahar jayega, wo sahi hai
+    }
+    setTimeout(function(){ isPopping = false; }, 100);
+  });
+  // Shuru me Home ko history me daal do
+  if(window.history && window.history.state === null){
+    history.replaceState({page:"homePage"}, "", location.href);
+  }
+
   function makeNewOrder(){
     orderId = "SH" + Date.now().toString().slice(-6);
     let uniquePaisa = Math.floor(Math.random()*90)+10;
@@ -315,30 +387,25 @@
   }
   let SHEET_URL = "https://script.google.com/macros/s/AKfycbwh49dzamDzaF0YFGfJFpF9TcUn6gOhrwN2JN7r6HPj1nxxABz6_LuxujqipzplCu63/exec";
   function show(id){
-    document.getElementById('homePage').style.display='none';
-    document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+    showPageOnly(id);
     if(pageHistory[pageHistory.length-1] !== id){ pageHistory.push(id); }
-    window.scrollTo(0,0);
+    // Mobile Back ke liye browser history me bhi push karo
+    if(!isPopping){
+      try{ history.pushState({page:id}, "", "#"+id); }catch(e){}
+    }
   }
   function showHome(){
     pageHistory = ["homePage"];
-    document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
-    document.getElementById('homePage').style.display='block';
-    window.scrollTo(0,0);
+    showPageOnly("homePage");
+    if(!isPopping){
+      try{ history.pushState({page:"homePage"}, "", location.pathname); }catch(e){}
+    }
   }
   function goBack(){
+    // Peeche Jao button dabane pe - browser ka Back jaisa hi kaam karega
     if(pageHistory.length > 1){
-      pageHistory.pop();
-      let prev = pageHistory[pageHistory.length-1];
-      document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
-      if(prev === "homePage"){
-        document.getElementById('homePage').style.display='block';
-      } else {
-        document.getElementById('homePage').style.display='none';
-        document.getElementById(prev).classList.add('active');
-      }
-      window.scrollTo(0,0);
+      // history.back() se popstate chalega aur page peeche jayega
+      history.back();
     } else {
       showHome();
     }
@@ -440,11 +507,9 @@
     document.getElementById('welcomeName').innerText=localStorage.getItem("name") || "Student";
     document.getElementById('payName').value=localStorage.getItem("name") || "";
     document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
-    document.getElementById('homePage').style.display='none';
-    document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
-    document.getElementById('courseBox').classList.add('active');
+    showPageOnly('courseBox');
     if(pageHistory[pageHistory.length-1] !== 'courseBox'){ pageHistory.push('courseBox'); }
-    window.scrollTo(0,0);
+    if(!isPopping){ try{ history.pushState({page:'courseBox'}, "", "#courseBox"); }catch(e){} }
   }
   function selectCourse(el, name){
     document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected'));
@@ -523,14 +588,28 @@
   }
   function logout(){ show('loginBox'); }
 
-  // ===== ADMIN - FULL DETAIL =====
+  // ===== ADMIN - SECURE =====
   function adminLogin(){
+    if(checkAdminLock()) return;
     let p = document.getElementById('adminPass').value.trim();
-    if(p == "aman123"){
+    let realPass = atob("Y3V0ZWJ1bm55");
+    if(p == realPass){
+      localStorage.removeItem("adminFailCount");
+      localStorage.removeItem("adminLockUntil");
+      document.getElementById('adminLockMsg').style.display='none';
       show('adminPanelBox');
+      startAdminSession();
       loadAllStudents();
     } else {
-      alert("Galat Password! Sirf Shanvi Sir login kar sakte hai.");
+      let c = parseInt(localStorage.getItem("adminFailCount") || "0") + 1;
+      localStorage.setItem("adminFailCount", c.toString());
+      if(c >= 3){
+        localStorage.setItem("adminLockUntil", (Date.now() + 5*60*1000).toString());
+        alert("❌ 3 baar galat password! Admin 5 minute ke liye lock ho gaya.");
+        checkAdminLock();
+      } else {
+        alert("Galat Password! Sirf Shanvi Sir login kar sakte hai. Chance bacha: " + (3-c));
+      }
     }
   }
   function loadAllStudents(){
@@ -575,10 +654,10 @@
       + '<tr><td>Mother Name</td><td>'+(st.mother||"-")+'</td></tr>'
       + '<tr><td>Course</td><td>'+(st.course||"-")+'</td></tr>'
       + '<tr><td>Batch Time</td><td>'+(st.batch||"-")+'</td></tr>'
-      + '<tr><td>Mobile</td><td>'+(st.mobile||"-")+'</td></tr>'
-      + '<tr><td>Contact No.</td><td>'+(st.contact||"-")+'</td></tr>'
+      + '<tr><td>Mobile</td><td>'+maskMobile(st.mobile)+'</td></tr>'
+      + '<tr><td>Contact No.</td><td>'+maskMobile(st.contact)+'</td></tr>'
       + '<tr><td>Address</td><td>'+(st.address||"-")+'</td></tr>'
-      + '<tr><td>Aadhar</td><td>'+(st.aadhar||"-")+'</td></tr>'
+      + '<tr><td>Aadhar</td><td>'+maskAadhar(st.aadhar)+'</td></tr>'
       + '<tr><td>Email</td><td>'+(st.email||"-")+'</td></tr>'
       + '<tr><td>Gender</td><td>'+(st.gender||"-")+'</td></tr>'
       + '<tr><td>DOB</td><td>'+(st.dob||"-")+'</td></tr>'
