@@ -118,7 +118,6 @@
   <div class="footer"><b>Shanvi Computer Center</b><br>Seekho, Aage Badho, Safal Bano!<br>📍 Bhatpar Rani, Uttar Pradesh</div>
 </div>
 
-<!-- REGISTER -->
 <div class="box" id="registerBox">
   <div class="logo-circle">S</div>
   <h2>Admission Form</h2>
@@ -159,7 +158,6 @@
   <span class="back" onclick="goBack()">← Peeche Jao</span>
 </div>
 
-<!-- LOGIN -->
 <div class="box" id="loginBox">
   <div class="logo-circle">S</div>
   <h2>Student Login</h2>
@@ -174,7 +172,6 @@
   <p style="font-size:12px; margin-top:10px;">Enrolment Number bhul gaye? Centre pe Mobile batake pata karo</p>
 </div>
 
-<!-- ADMIN LOGIN -->
 <div class="box" id="adminLoginBox">
   <div class="logo-circle">⚙️</div>
   <h2>Admin Login</h2>
@@ -186,7 +183,6 @@
   <span class="back" onclick="goBack()">← Peeche Jao</span>
 </div>
 
-<!-- ADMIN PANEL - FULL DETAIL -->
 <div class="box wide" id="adminPanelBox">
   <h2>👨‍🏫 Admin Panel - Sab Student Ka FULL Detail</h2>
   <p>Admin ko student ka pura detail dikhega - Aadhar, Mobile sab pura</p>
@@ -212,7 +208,6 @@
   <button style="background:#00aaff;" onclick="goBack()">← Peeche Jao</button>
 </div>
 
-<!-- COURSE -->
 <div class="box" id="courseBox">
   <h2>Course Chuno</h2>
   <p>Welcome, <b id="welcomeName">Student</b></p>
@@ -226,7 +221,6 @@
   <button style="background:#333;" onclick="printForm()">🖨️ FORM PRINT KARO</button>
 </div>
 
-<!-- PAYMENT -->
 <div class="box" id="paymentBox">
   <h2>Online Payment</h2>
   <p id="courseNameShow">DCA Course</p>
@@ -241,7 +235,6 @@
   <div class="link"><span onclick="goBack()">← Peeche Jao</span></div>
 </div>
 
-<!-- PENDING -->
 <div class="box" id="pendingBox">
   <h2>⏳ Payment Check Ho Raha Hai...</h2>
   <p>UTR: <b id="pendingUtrShow"></b><br>Amount: <b id="pendingAmtShow"></b></p>
@@ -250,7 +243,6 @@
   <button onclick="goBack()">← Peeche Jao</button>
 </div>
 
-<!-- SUCCESS -->
 <div class="box" id="successBox">
   <h2>✅ Payment Done!</h2>
   <p>Thank You! Tumhara admission ho gaya.</p>
@@ -267,7 +259,6 @@
   <button onclick="goBack()">← Peeche Jao</button>
 </div>
 
-<!-- PRINT AREA -->
 <div id="printArea">
   <h2>SHANVI COMPUTER CENTER - BHATPAR RANI</h2>
   <p style="text-align:center; color:#000;">Admission Form</p>
@@ -308,8 +299,8 @@
   let pageHistory = ["homePage"];
   let allStudents = [];
   let isPopping = false;
+  let adminToken = "";
 
-  // ===== SECURE + MOBILE BACK FIX =====
   function checkAdminLock(){
     let lockUntil = parseInt(localStorage.getItem("adminLockUntil") || "0");
     if(Date.now() < lockUntil){
@@ -330,6 +321,7 @@
     }, 10*60*1000);
   }
   function adminLogout(){
+    adminToken = "";
     localStorage.removeItem("adminLoginTime");
     document.getElementById('adminPass').value="";
     showHome();
@@ -337,87 +329,28 @@
   function showPageOnly(id){
     document.getElementById('homePage').style.display='none';
     document.querySelectorAll('.box').forEach(b=>b.classList.remove('active'));
-    if(id === "homePage"){
-      document.getElementById('homePage').style.display='block';
-    } else {
-      document.getElementById(id).classList.add('active');
-    }
+    if(id === "homePage"){ document.getElementById('homePage').style.display='block'; } else { document.getElementById(id).classList.add('active'); }
     window.scrollTo(0,0);
   }
   window.addEventListener('popstate', function(e){
     isPopping = true;
-    if(pageHistory.length > 1){
-      pageHistory.pop();
-      let prev = pageHistory[pageHistory.length-1];
-      showPageOnly(prev);
-    } else {
-      showPageOnly("homePage");
-    }
+    if(pageHistory.length > 1){ pageHistory.pop(); let prev = pageHistory[pageHistory.length-1]; showPageOnly(prev); } else { showPageOnly("homePage"); }
     setTimeout(function(){ isPopping = false; }, 100);
   });
-  if(window.history && window.history.state === null){
-    history.replaceState({page:"homePage"}, "", location.href);
-  }
-
-  function makeNewOrder(){
-    orderId = "SH" + Date.now().toString().slice(-6);
-    let uniquePaisa = Math.floor(Math.random()*90)+10;
-    finalAmount = "5." + uniquePaisa;
-  }
+  if(window.history && window.history.state === null){ history.replaceState({page:"homePage"}, "", location.href); }
+  function makeNewOrder(){ orderId = "SH" + Date.now().toString().slice(-6); let uniquePaisa = Math.floor(Math.random()*90)+10; finalAmount = "5." + uniquePaisa; }
   makeNewOrder();
-  function makeEnrolment(){
-    let year = new Date().getFullYear();
-    let num = Math.floor(1000 + Math.random()*9000);
-    return "SH"+year+"-"+num;
-  }
+  function makeEnrolment(){ let year = new Date().getFullYear(); let num = Math.floor(1000 + Math.random()*9000); return "SH"+year+"-"+num; }
   let SHEET_URL = "https://script.google.com/macros/s/AKfycbwh49dzamDzaF0YFGfJFpF9TcUn6gOhrwN2JN7r6HPj1nxxABz6_LuxujqipzplCu63/exec";
-  function show(id){
-    showPageOnly(id);
-    if(pageHistory[pageHistory.length-1] !== id){ pageHistory.push(id); }
-    if(!isPopping){
-      try{ history.pushState({page:id}, "", "#"+id); }catch(e){}
-    }
-  }
-  function showHome(){
-    pageHistory = ["homePage"];
-    showPageOnly("homePage");
-    if(!isPopping){
-      try{ history.pushState({page:"homePage"}, "", location.pathname); }catch(e){}
-    }
-  }
-  function goBack(){
-    if(pageHistory.length > 1){
-      history.back();
-    } else {
-      showHome();
-    }
-  }
-  function previewPhoto(input){
-    if(input.files && input.files[0]){
-      let reader = new FileReader();
-      reader.onload = function(e){ photoData = e.target.result; let p=document.getElementById('photoPreview'); p.src=photoData; p.style.display='block'; };
-      reader.readAsDataURL(input.files[0]);
-    }
-  }
-  function sendToSheet(obj){
-    fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(obj)});
-  }
-  function getRadio(name){
-    let el=document.querySelector('input[name="'+name+'"]:checked');
-    return el?el.value:"";
-  }
+  function show(id){ showPageOnly(id); if(pageHistory[pageHistory.length-1] !== id){ pageHistory.push(id); } if(!isPopping){ try{ history.pushState({page:id}, "", "#"+id); }catch(e){} } }
+  function showHome(){ pageHistory = ["homePage"]; showPageOnly("homePage"); if(!isPopping){ try{ history.pushState({page:"homePage"}, "", location.pathname); }catch(e){} } }
+  function goBack(){ if(pageHistory.length > 1){ history.back(); } else { showHome(); } }
+  function previewPhoto(input){ if(input.files && input.files[0]){ let reader = new FileReader(); reader.onload = function(e){ photoData = e.target.result; let p=document.getElementById('photoPreview'); p.src=photoData; p.style.display='block'; }; reader.readAsDataURL(input.files[0]); } }
+  function sendToSheet(obj){ fetch(SHEET_URL, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(obj)}); }
+  function getRadio(name){ let el=document.querySelector('input[name="'+name+'"]:checked'); return el?el.value:""; }
   function checkRequired(){
-    let fields = [
-      ['regName','Student Name'],['regFather','Father Name'],['regMother','Mother Name'],['regBatch','Batch Time'],
-      ['regMobile','Mobile No.'],['regAddress','Address'],['regAadhar','Aadhar No.'],['regEmail','Email'],
-      ['regDob','Date Of Birth'],['regContact','Contact No.'],['regState','State'],['regDistrict','District'],
-      ['regAge','Age'],['regCategory','Category'],['regBlood','Blood Group'],['regGaon','Gaon / Mohalla'],['regQuali','Qualification']
-    ];
-    for(let f of fields){
-      let el=document.getElementById(f[0]);
-      el.classList.remove('error');
-      if(!el.value.trim()){ el.classList.add('error'); alert("⚠️ "+f[1]+" bharna ANIVARYA hai!"); el.focus(); return false; }
-    }
+    let fields = [['regName','Student Name'],['regFather','Father Name'],['regMother','Mother Name'],['regBatch','Batch Time'],['regMobile','Mobile No.'],['regAddress','Address'],['regAadhar','Aadhar No.'],['regEmail','Email'],['regDob','Date Of Birth'],['regContact','Contact No.'],['regState','State'],['regDistrict','District'],['regAge','Age'],['regCategory','Category'],['regBlood','Blood Group'],['regGaon','Gaon / Mohalla'],['regQuali','Qualification']];
+    for(let f of fields){ let el=document.getElementById(f[0]); el.classList.remove('error'); if(!el.value.trim()){ el.classList.add('error'); alert("⚠️ "+f[1]+" bharna ANIVARYA hai!"); el.focus(); return false; } }
     if(!photoData){ alert("⚠️ Student Photo lagana ANIVARYA hai!"); return false; }
     if(document.getElementById('regMobile').value.trim().length!=10 || isNaN(document.getElementById('regMobile').value.trim())){ alert("Sahi 10 digit Mobile dalo!"); return false; }
     if(document.getElementById('regContact').value.trim().length!=10 || isNaN(document.getElementById('regContact').value.trim())){ alert("Sahi 10 digit Contact No. dalo!"); return false; }
@@ -465,46 +398,14 @@
     let mob=document.getElementById('loginMobile').value.trim();
     if(enrol==""||mob==""){alert("Enrolment Number aur Mobile dono dalo!");return;}
     if(mob.length!=10){alert("Sahi 10 digit Mobile dalo!");return;}
-    if(enrol==localStorage.getItem("enrolment") && mob==localStorage.getItem("mobile")){
-      openCoursePage(); return;
-    }
-    let old = document.getElementById('loginScript');
-    if(old) old.remove();
-    let s = document.createElement('script');
-    s.id = 'loginScript';
-    s.src = SHEET_URL + "?action=login&enrolment=" + encodeURIComponent(enrol) + "&mobile=" + encodeURIComponent(mob) + "&callback=gotLogin";
-    document.body.appendChild(s);
+    if(enrol==localStorage.getItem("enrolment") && mob==localStorage.getItem("mobile")){ openCoursePage(); return; }
+    let old = document.getElementById('loginScript'); if(old) old.remove();
+    let s = document.createElement('script'); s.id = 'loginScript'; s.src = SHEET_URL + "?action=login&enrolment=" + encodeURIComponent(enrol) + "&mobile=" + encodeURIComponent(mob) + "&callback=gotLogin"; document.body.appendChild(s);
   }
-  function gotLogin(data){
-    if(data.result=="success"){
-      localStorage.setItem("enrolment", data.enrolment);
-      localStorage.setItem("mobile", data.mobile);
-      localStorage.setItem("name", data.name);
-      openCoursePage();
-    } else {
-      alert("Galat Enrolment Number ya Mobile! Pehle Payment karke Enrolment lo.");
-    }
-  }
-  function openCoursePage(){
-    document.getElementById('welcomeName').innerText=localStorage.getItem("name") || "Student";
-    document.getElementById('payName').value=localStorage.getItem("name") || "";
-    document.getElementById('payMobile').value=localStorage.getItem("mobile") || "";
-    showPageOnly('courseBox');
-    if(pageHistory[pageHistory.length-1] !== 'courseBox'){ pageHistory.push('courseBox'); }
-    if(!isPopping){ try{ history.pushState({page:'courseBox'}, "", "#courseBox"); }catch(e){} }
-  }
-  function selectCourse(el, name){
-    document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected'));
-    el.classList.add('selected'); selectedCourse=name;
-    localStorage.setItem("course", name);
-  }
-  function goPayment(){
-    makeNewOrder();
-    document.getElementById('courseNameShow').innerText=selectedCourse;
-    document.getElementById('amountShow').innerText="Rs. "+finalAmount;
-    document.getElementById('orderShow').innerText="Order: "+orderId;
-    show('paymentBox');
-  }
+  function gotLogin(data){ if(data.result=="success"){ localStorage.setItem("enrolment", data.enrolment); localStorage.setItem("mobile", data.mobile); localStorage.setItem("name", data.name); openCoursePage(); } else { alert("Galat Enrolment Number ya Mobile! Pehle Payment karke Enrolment lo."); } }
+  function openCoursePage(){ document.getElementById('welcomeName').innerText=localStorage.getItem("name") || "Student"; document.getElementById('payName').value=localStorage.getItem("name") || ""; document.getElementById('payMobile').value=localStorage.getItem("mobile") || ""; showPageOnly('courseBox'); if(pageHistory[pageHistory.length-1] !== 'courseBox'){ pageHistory.push('courseBox'); } if(!isPopping){ try{ history.pushState({page:'courseBox'}, "", "#courseBox"); }catch(e){} } }
+  function selectCourse(el, name){ document.querySelectorAll('.course').forEach(c=>c.classList.remove('selected')); el.classList.add('selected'); selectedCourse=name; localStorage.setItem("course", name); }
+  function goPayment(){ makeNewOrder(); document.getElementById('courseNameShow').innerText=selectedCourse; document.getElementById('amountShow').innerText="Rs. "+finalAmount; document.getElementById('orderShow').innerText="Order: "+orderId; show('paymentBox'); }
   function submitUTR(){
     let utr = document.getElementById('utrInput').value.trim();
     if(utr.length!=12 || isNaN(utr)){alert("Sahi 12 digit ka UTR dalo!"); return;}
@@ -516,32 +417,15 @@
     document.getElementById('pendingAmtShow').innerText = "Rs. "+finalAmount;
     show('pendingBox');
   }
-  function checkStatus(){
-    let mobile = localStorage.getItem("mobile");
-    let old = document.getElementById('jsonpScript');
-    if(old) old.remove();
-    let s = document.createElement('script');
-    s.id = 'jsonpScript';
-    s.src = SHEET_URL + "?mobile=" + mobile + "&callback=gotStatus";
-    document.body.appendChild(s);
-  }
+  function checkStatus(){ let mobile = localStorage.getItem("mobile"); let old = document.getElementById('jsonpScript'); if(old) old.remove(); let s = document.createElement('script'); s.id = 'jsonpScript'; s.src = SHEET_URL + "?mobile=" + mobile + "&callback=gotStatus"; document.body.appendChild(s); }
   function gotStatus(data){
     let st = (data.status || "").toUpperCase();
-    if(st=="APPROVED"){
-      let enrol = localStorage.getItem("enrolment") || makeEnrolment();
-      localStorage.setItem("enrolment", enrol);
-      document.getElementById('enrolShow').innerText = enrol;
-      alert("Payment Approved Ho Gaya! Tumhara Enrolment Number: "+enrol);
-      show('successBox');
-    }
+    if(st=="APPROVED"){ let enrol = localStorage.getItem("enrolment") || makeEnrolment(); localStorage.setItem("enrolment", enrol); document.getElementById('enrolShow').innerText = enrol; alert("Payment Approved Ho Gaya! Tumhara Enrolment Number: "+enrol); show('successBox'); }
     else if(st=="PENDING"){ alert("Abhi bhi PENDING hai. Sir ne abhi check nahi kiya. Thodi der baad fir check karo."); }
     else if(st=="REJECTED"){ alert("Ye UTR Galat Hai! Payment Reject Ho Gaya. Dobara sahi payment karo."); show('paymentBox'); }
     else { alert("Abhi record nahi mila. Thodi der ruko."); }
   }
-  function copyEnrol(){
-    let e = localStorage.getItem("enrolment");
-    navigator.clipboard.writeText(e).then(()=>{ alert("Copy ho gaya: "+e); });
-  }
+  function copyEnrol(){ let e = localStorage.getItem("enrolment"); navigator.clipboard.writeText(e).then(()=>{ alert("Copy ho gaya: "+e); }); }
   function printForm(){
     document.getElementById('pEnrol').innerText = localStorage.getItem("enrolment") || "";
     document.getElementById('pEnrol2').innerText = localStorage.getItem("enrolment") || "";
@@ -564,21 +448,28 @@
     document.getElementById('pBlood').innerText = localStorage.getItem("blood") || "";
     document.getElementById('pGaon').innerText = localStorage.getItem("gaon") || "";
     document.getElementById('pQuali').innerText = localStorage.getItem("qualification") || "";
-    let ph = localStorage.getItem("photo") || photoData;
-    if(ph) document.getElementById('printPhoto').src = ph;
-    window.print();
+    let ph = localStorage.getItem("photo") || photoData; if(ph) document.getElementById('printPhoto').src = ph; window.print();
   }
   function logout(){ show('loginBox'); }
 
-  // ===== ADMIN - FULL DETAIL =====
+  // ===== ADMIN - PASSWORD AB WEBSITE ME NAHI HAI, SIRF SHEET ME CHECK HOGA =====
   function adminLogin(){
     if(checkAdminLock()) return;
     let p = document.getElementById('adminPass').value.trim();
-    let realPass = atob("Y3V0ZWJ1bm55");
-    if(p == realPass){
+    if(!p){ alert("Password dalo!"); return; }
+    // Password Sheet wale server ko bheja jayega, website me check nahi hoga
+    let old = document.getElementById('adminScript'); if(old) old.remove();
+    let s = document.createElement('script'); s.id = 'adminScript';
+    s.src = SHEET_URL + "?action=adminLogin&pass=" + encodeURIComponent(p) + "&callback=gotAdminLogin";
+    document.body.appendChild(s);
+  }
+  function gotAdminLogin(data){
+    if(data && data.result=="success"){
+      adminToken = data.token || "";
       localStorage.removeItem("adminFailCount");
       localStorage.removeItem("adminLockUntil");
       document.getElementById('adminLockMsg').style.display='none';
+      document.getElementById('adminPass').value="";
       show('adminPanelBox');
       startAdminSession();
       loadAllStudents();
@@ -595,20 +486,16 @@
     }
   }
   function loadAllStudents(){
+    if(!adminToken){ alert("Pehle Admin Login karo!"); show('adminLoginBox'); return; }
     document.getElementById('studentList').innerHTML = "<p style='text-align:center;'>Loading... Sheet se data aa raha hai...</p>";
-    let old = document.getElementById('allScript');
-    if(old) old.remove();
-    let s = document.createElement('script');
-    s.id = 'allScript';
-    s.src = SHEET_URL + "?action=getAll&callback=gotAllStudents";
+    let old = document.getElementById('allScript'); if(old) old.remove();
+    let s = document.createElement('script'); s.id = 'allScript';
+    s.src = SHEET_URL + "?action=getAll&token=" + encodeURIComponent(adminToken) + "&callback=gotAllStudents";
     document.body.appendChild(s);
-    setTimeout(function(){
-      if(allStudents.length === 0 && document.getElementById('studentList').innerHTML.indexOf("Loading") !== -1){
-        document.getElementById('studentList').innerHTML = "<p style='text-align:center; color:red;'>Sheet se data nahi aaya. Apni Google Sheet Script me getAll wala code add karna hoga. Tab tak Sheet ko khud khol ke dekh lo.</p>";
-      }
-    }, 8000);
+    setTimeout(function(){ if(allStudents.length === 0 && document.getElementById('studentList').innerHTML.indexOf("Loading") !== -1){ document.getElementById('studentList').innerHTML = "<p style='text-align:center; color:red;'>Sheet se data nahi aaya. Apps Script me naya code dal ke Deploy kiya ya nahi, check karo.</p>"; } }, 8000);
   }
   function gotAllStudents(data){
+    if(data && data.error=="unauthorized"){ alert("Admin session khatam ho gaya, dobara login karo."); adminLogout(); return; }
     if(Array.isArray(data)){ allStudents = data; }
     else if(data && Array.isArray(data.students)){ allStudents = data.students; }
     else if(data && Array.isArray(data.data)){ allStudents = data.data; }
@@ -619,15 +506,8 @@
   function renderStudents(filter){
     let list = document.getElementById('studentList');
     let f = (filter || "").toLowerCase().trim();
-    let filtered = allStudents.filter(function(st){
-      if(!f) return true;
-      let txt = ((st.name||"")+" "+(st.mobile||"")+" "+(st.enrolment||"")+" "+(st.father||"")+" "+(st.gaon||"")).toLowerCase();
-      return txt.indexOf(f) !== -1;
-    });
-    if(filtered.length === 0){
-      list.innerHTML = "<p style='text-align:center;'>Koi student nahi mila.</p>";
-      return;
-    }
+    let filtered = allStudents.filter(function(st){ if(!f) return true; let txt = ((st.name||"")+" "+(st.mobile||"")+" "+(st.enrolment||"")+" "+(st.father||"")+" "+(st.gaon||"")).toLowerCase(); return txt.indexOf(f) !== -1; });
+    if(filtered.length === 0){ list.innerHTML = "<p style='text-align:center;'>Koi student nahi mila.</p>"; return; }
     let html = "";
     filtered.forEach(function(st, i){
       html += '<div class="student-card"><b>'+(i+1)+'. '+(st.name||"No Name")+' - '+(st.enrolment||"")+'</b><table>'
@@ -655,43 +535,31 @@
     });
     list.innerHTML = html;
   }
-  function filterStudents(){
-    renderStudents(document.getElementById('adminSearch').value);
-  }
+  function filterStudents(){ renderStudents(document.getElementById('adminSearch').value); }
   function deleteStudent(){
     let enrol = document.getElementById('delEnrol').value.trim().toUpperCase();
     if(enrol == ""){ alert("Enrolment Number dalo pehle!"); return; }
     if(!confirm("Pakka "+enrol+" ko DELETE karna hai? Ye wapas nahi aayega!")) return;
-    sendToSheet({type:"delete", enrolment:enrol});
-    if(localStorage.getItem("enrolment") == enrol){
-      localStorage.removeItem("enrolment");
-      localStorage.removeItem("name");
-      localStorage.removeItem("mobile");
-    }
+    sendToSheet({type:"delete", enrolment:enrol, token:adminToken});
+    if(localStorage.getItem("enrolment") == enrol){ localStorage.removeItem("enrolment"); localStorage.removeItem("name"); localStorage.removeItem("mobile"); }
     alert("✅ "+enrol+" ko delete karne ka order Sheet ko bhej diya! 2 minute me Sheet se hat jayega.");
-    document.getElementById('delEnrol').value = "";
-    setTimeout(loadAllStudents, 2000);
+    document.getElementById('delEnrol').value = ""; setTimeout(loadAllStudents, 2000);
   }
   function deleteByMobile(){
     let mob = document.getElementById('delMobile').value.trim();
     if(mob.length != 10){ alert("Sahi 10 digit Mobile dalo!"); return; }
     if(!confirm("Pakka Mobile "+mob+" wala delete karna hai?")) return;
-    sendToSheet({type:"delete", mobile:mob});
-    let used = JSON.parse(localStorage.getItem("usedMobiles") || "[]");
-    used = used.filter(m => m != mob);
-    localStorage.setItem("usedMobiles", JSON.stringify(used));
+    sendToSheet({type:"delete", mobile:mob, token:adminToken});
+    let used = JSON.parse(localStorage.getItem("usedMobiles") || "[]"); used = used.filter(m => m != mob); localStorage.setItem("usedMobiles", JSON.stringify(used));
     if(localStorage.getItem("mobile") == mob){ localStorage.clear(); }
     alert("✅ Mobile "+mob+" delete kar diya! Ab ye number dobara Register kar sakta hai.");
-    document.getElementById('delMobile').value = "";
-    setTimeout(loadAllStudents, 2000);
+    document.getElementById('delMobile').value = ""; setTimeout(loadAllStudents, 2000);
   }
   function deleteAllData(){
     if(!confirm("⚠️ PAKKA SABKA DATA DELETE KARNA HAI? Sab student ka data hat jayega!")) return;
     if(!confirm("Ek baar fir soch lo - SAB DELETE ho jayega!")) return;
-    sendToSheet({type:"deleteAll"});
-    localStorage.clear();
-    alert("✅ Sabka data delete karne ka order bhej diya!");
-    location.reload();
+    sendToSheet({type:"deleteAll", token:adminToken});
+    localStorage.clear(); alert("✅ Sabka data delete karne ka order bhej diya!"); location.reload();
   }
 </script>
 </body>
